@@ -8,16 +8,23 @@ Contact : contact@froment.software
 
 ## Logiciels
 
-- [atelier](https://atelier.froment.software): les outils de bureau de Froment Software en un seul téléchargement (papier, classeur, cliche, inspecteur, opencode native), choisis, licences lues, installés d'un coup, sous licence MIT.
-- [Wren](https://wren.froment.software): navigateur web écrit en Odin, avec son propre moteur. Vendu en licence.
-- [opencode native](https://ocn.froment.software): client de bureau natif pour le serveur opencode, sous licence MIT. Projet indépendant de l'équipe OpenCode.
-- [papier](https://papier.froment.software): historique du presse-papiers, rapide, cherché pendant la frappe, sous licence MIT.
-- [inspecteur](https://inspecteur.froment.software): gestionnaire de tâches natif et rapide pour Linux, sous licence MIT.
-- [classeur](https://classeur.froment.software): gestionnaire de fichiers rapide, pensé pour le clavier, sous licence MIT.
-- [cliche](https://cliche.froment.software): captures et enregistrements d'écran, partagés aussitôt, sous licence MIT.
-- [modus](https://modus.froment.software): système d'exploitation où chaque programme n'atteint que ce qu'on lui donne, sous licence MIT.
-- [shojiwm-desktop](https://desktop.froment.software): un environnement de bureau Wayland complet, avec barre des tâches, menu Démarrer et panneau de configuration.
-
+- [atelier](https://atelier.froment.software): High power tools for your desktop. Les programmes de bureau de Froment Software en un seul téléchargement (papier, classeur, cliche, inspecteur, feuille, plume, galerie, ardoise, Tower), choisis, licences lues, installés d'un coup, sous licence MIT.
+- [Tower](https://tower.froment.software): client pour agents de code : opencode, Antigravity et les autres agents ACP.
+- [papier](https://papier.froment.software): historique du presse-papiers.
+- [classeur](https://classeur.froment.software): gestionnaire de fichiers.
+- [inspecteur](https://inspecteur.froment.software): moniteur de processus et du système.
+- [cliche](https://cliche.froment.software): captures et enregistrements d'écran.
+- [feuille](https://feuille.froment.software): lecteur, annotateur et éditeur de PDF.
+- [plume](https://plume.froment.software): éditeur de texte et de code.
+- [galerie](https://galerie.froment.software): visionneuse d'images et retouches simples.
+- [ardoise](https://ardoise.froment.software): terminal : chaque session, sur cet ordinateur et sur les autres.
+- [Wren](https://wren.froment.software): navigateur web où WebAssembly exécute tout. Vendu en licence.
+- [modus](https://modus.systems): système d'exploitation rapide et modulaire, isolé par défaut, sous licence MIT.
+- [Formula](https://formula.modus.systems): langage de programmation bas niveau, orienté données.
+- [Trame](https://trame.froment.software): toolkit d'interface natif et rapide, en mode immédiat.
+- [lex](https://lex.modus.systems): langage typé et paresseux d'expressions et de déclarations.
+- [socle](https://socle.froment.software): éditeur de la configuration système NixOS.
+- [shojiwm-desktop](https://desktop.froment.software): environnement de bureau Wayland complet.
 ## Prestations
 
 - [Création de logiciels](https://froment.software/fr/services/creation): logiciel de bureau, application web ou outil interne écrit pour le client, livré avec son code source et une licence.

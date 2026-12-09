@@ -66,7 +66,7 @@ export const translations = {
     'home.timeline.clockin.desc': 'Application de pointage et de suivi du temps.',
     'home.timeline.clockin.cta': 'Ouvrir Clockin',
     'home.projects.atelier.desc':
-      'Les outils de bureau de Froment Software en un seul téléchargement : choisis, licences lues, installés d’un coup.',
+      'High power tools for your desktop : les programmes de Froment Software en un seul téléchargement, choisis et installés d’un coup.',
     'home.projects.atelier.cta': 'Ouvrir atelier dans un nouvel onglet',
     'home.projects.wren.desc': 'Navigateur web où WebAssembly exécute tout.',
     'home.projects.wren.cta': 'Ouvrir Wren dans un nouvel onglet',
