@@ -1,6 +1,6 @@
 import { HttpServerResponse } from 'effect/http';
 
-// Must match the code engraved on the licence card: gui_toolkit `ui.licence_card`,
+// Must match the code engraved on the licence card: Trame `ui.licence_card`,
 // `src/md/features/licence-card.md`, section "The engraved code". The card links to
 // `https://froment.software/filigrane?sceau=<this token>`. This is a fixed secret of the hunt,
 // not a per-environment setting, so it does not belong in the runtime configuration.
