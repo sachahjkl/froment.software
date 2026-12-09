@@ -110,6 +110,27 @@ export class HomeComponent {
       href: 'https://feuille.froment.software',
       image: '/projects/feuille.png',
     },
+    {
+      name: 'plume',
+      description: this.i18n.t('home.projects.plume.desc'),
+      cta: this.i18n.t('home.projects.plume.cta'),
+      href: 'https://plume.froment.software',
+      image: '/projects/plume.png',
+    },
+    {
+      name: 'galerie',
+      description: this.i18n.t('home.projects.galerie.desc'),
+      cta: this.i18n.t('home.projects.galerie.cta'),
+      href: 'https://galerie.froment.software',
+      image: '/projects/galerie.png',
+    },
+    {
+      name: 'ardoise',
+      description: this.i18n.t('home.projects.ardoise.desc'),
+      cta: this.i18n.t('home.projects.ardoise.cta'),
+      href: 'https://ardoise.froment.software',
+      image: '/projects/ardoise.png',
+    },
   ]);
 
   protected readonly others = computed<readonly Project[]>(() => [
@@ -124,8 +145,36 @@ export class HomeComponent {
       name: 'modus',
       description: this.i18n.t('home.projects.modus.desc'),
       cta: this.i18n.t('home.projects.modus.cta'),
-      href: 'https://modus.froment.software',
+      href: 'https://modus.systems',
       image: '/projects/modus.png',
+    },
+    {
+      name: 'Formula',
+      description: this.i18n.t('home.projects.formula.desc'),
+      cta: this.i18n.t('home.projects.formula.cta'),
+      href: 'https://formula.modus.systems',
+      image: '/projects/formula.svg',
+    },
+    {
+      name: 'Trame',
+      description: this.i18n.t('home.projects.trame.desc'),
+      cta: this.i18n.t('home.projects.trame.cta'),
+      href: 'https://trame.froment.software',
+      image: '/projects/trame.svg',
+    },
+    {
+      name: 'lex',
+      description: this.i18n.t('home.projects.lex.desc'),
+      cta: this.i18n.t('home.projects.lex.cta'),
+      href: 'https://lex.modus.systems',
+      image: '/projects/lex.svg',
+    },
+    {
+      name: 'socle',
+      description: this.i18n.t('home.projects.socle.desc'),
+      cta: this.i18n.t('home.projects.socle.cta'),
+      href: 'https://socle.froment.software',
+      image: '/projects/socle.png',
     },
     {
       name: 'shojiwm-desktop',
