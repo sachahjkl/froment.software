@@ -65,7 +65,8 @@ export const translations = {
     'home.timeline.sacha.cta': 'Voir le site',
     'home.timeline.clockin.desc': 'Application de pointage et de suivi du temps.',
     'home.timeline.clockin.cta': 'Ouvrir Clockin',
-    'home.projects.atelier.desc': 'Installe et met à jour les applications de Froment Software.',
+    'home.projects.atelier.desc':
+      'Les outils de bureau de Froment Software en un seul téléchargement : choisis, licences lues, installés d’un coup.',
     'home.projects.atelier.cta': 'Ouvrir atelier dans un nouvel onglet',
     'home.projects.wren.desc': 'Navigateur web où WebAssembly exécute tout.',
     'home.projects.wren.cta': 'Ouvrir Wren dans un nouvel onglet',
@@ -411,7 +412,8 @@ export const translations = {
     'home.timeline.sacha.cta': 'View site',
     'home.timeline.clockin.desc': 'Clock-in and time-tracking application.',
     'home.timeline.clockin.cta': 'Open Clockin',
-    'home.projects.atelier.desc': 'Installer and updater for Froment Software apps.',
+    'home.projects.atelier.desc':
+      'High power tools for your desktop: Froment Software’s programs in one download, chosen and installed at once.',
     'home.projects.atelier.cta': 'Open atelier in a new tab',
     'home.projects.wren.desc': 'Web browser where WebAssembly runs everything.',
     'home.projects.wren.cta': 'Open Wren in a new tab',
