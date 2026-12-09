@@ -8,7 +8,7 @@ Contact : contact@froment.software
 
 ## Logiciels
 
-- [atelier](https://atelier.froment.software): High power tools for your desktop. Les programmes de bureau de Froment Software en un seul téléchargement (papier, classeur, cliche, inspecteur, feuille, plume, galerie, ardoise, Tower), choisis, licences lues, installés d'un coup, sous licence MIT.
+- [atelier](https://atelier.froment.software): High power tools for your desktop.
 - [Tower](https://tower.froment.software): client pour agents de code : opencode, Antigravity et les autres agents ACP.
 - [papier](https://papier.froment.software): historique du presse-papiers.
 - [classeur](https://classeur.froment.software): gestionnaire de fichiers.
