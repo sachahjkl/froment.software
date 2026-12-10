@@ -1,5 +1,9 @@
-<section class="who-page" aria-labelledby="who-title">
-  <header class="who-header">
+<article class="who-page">
+  <header class="page-intro">
+    <h1>Sacha Froment</h1>
+    <p>{{ i18n.t("who.role") }}</p>
+  </header>
+  <section class="who-section who-about">
     <img
       class="who-photo"
       src="/sacha-froment.jpg"
@@ -8,27 +12,21 @@
       [alt]="i18n.t('who.photo')"
     />
     <div>
-      <h1 id="who-title">Sacha Froment</h1>
-      <p class="who-lead">{{ i18n.t("who.role") }}</p>
-    </div>
-  </header>
-  <div class="who-content">
-    <section class="who-section">
       <p>{{ i18n.t("who.lead") }}</p>
       <p>{{ i18n.t("who.experience") }}</p>
-    </section>
-    <section class="who-section" aria-labelledby="who-links-title">
-      <h2 id="who-links-title">{{ i18n.t("who.links") }}</h2>
-      <ul class="who-links">
-        @for (link of links(); track link.href) {
-        <li>
-          <a [href]="link.href" [attr.rel]="link.rel">{{ link.label }}</a>
-          @if (link.detail) {
-          <span>{{ link.detail }}</span>
-          }
-        </li>
+    </div>
+  </section>
+  <section class="who-section" aria-labelledby="who-links-title">
+    <h2 id="who-links-title">{{ i18n.t("who.links") }}</h2>
+    <ul class="who-links">
+      @for (link of links(); track link.href) {
+      <li>
+        <a [href]="link.href" [attr.rel]="link.rel">{{ link.label }}</a>
+        @if (link.detail) {
+        <span>{{ link.detail }}</span>
         }
-      </ul>
-    </section>
-  </div>
-</section>
+      </li>
+      }
+    </ul>
+  </section>
+</article>
