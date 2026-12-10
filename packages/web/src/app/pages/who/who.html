@@ -1,10 +1,5 @@
-<section class="who page-section" aria-labelledby="who">
-  <header class="page-intro">
-    <h1 id="who" class="anchored-title">
-      <span>Sacha Froment</span><app-anchor-link fragment="who" />
-    </h1>
-  </header>
-  <div class="who-body">
+<section class="who-page" aria-labelledby="who-title">
+  <header class="who-header">
     <img
       class="who-photo"
       src="/sacha-froment.jpg"
@@ -12,11 +7,18 @@
       height="486"
       [alt]="i18n.t('who.photo')"
     />
-    <div class="who-text">
-      <p class="who-role">{{ i18n.t("who.role") }}</p>
+    <div>
+      <h1 id="who-title">Sacha Froment</h1>
+      <p class="who-lead">{{ i18n.t("who.role") }}</p>
+    </div>
+  </header>
+  <div class="who-content">
+    <section class="who-section">
       <p>{{ i18n.t("who.lead") }}</p>
       <p>{{ i18n.t("who.experience") }}</p>
-      <h2>{{ i18n.t("who.links") }}</h2>
+    </section>
+    <section class="who-section" aria-labelledby="who-links-title">
+      <h2 id="who-links-title">{{ i18n.t("who.links") }}</h2>
       <ul class="who-links">
         @for (link of links(); track link.href) {
         <li>
@@ -27,6 +29,6 @@
         </li>
         }
       </ul>
-    </div>
+    </section>
   </div>
 </section>

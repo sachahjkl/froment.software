@@ -8,7 +8,7 @@ import { MermaidDiagrams } from '@shared/mermaid-diagrams';
 import { NoteJustification } from '@shared/note-justification';
 
 @Component({
-  host: { class: 'page-container' },
+  host: { class: 'document-page' },
   selector: 'app-note',
   imports: [NoteJustification, LocalizedDatePipe, MermaidDiagrams, RouterLink],
   templateUrl: './note.html',

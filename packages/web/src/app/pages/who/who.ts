@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { I18nService } from '@app/i18n.service';
-import { AnchorLink } from '@shared/anchor-link/anchor-link';
 import { contactMailto } from '@shared/contact-actions/contact-mailto';
 
 type WhoLink = {
@@ -11,10 +10,9 @@ type WhoLink = {
 };
 
 @Component({
-  host: { class: 'page-container' },
+  host: { class: 'document-page' },
   selector: 'app-who',
   standalone: true,
-  imports: [AnchorLink],
   templateUrl: './who.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './who.scss',

@@ -6,7 +6,7 @@ import { Icon } from '@shared/icon/icon';
 import { LocalizedDatePipe } from '@shared/localized-date/localized-date-pipe';
 
 @Component({
-  host: { class: 'page-container' },
+  host: { class: 'document-page' },
   selector: 'app-notes',
   imports: [Icon, LocalizedDatePipe, RouterLink],
   templateUrl: './notes.html',

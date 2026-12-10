@@ -28,7 +28,7 @@ const releases: readonly ShownRelease[] = allReleases.map((release) => ({
 }));
 
 @Component({
-  host: { class: 'page-container' },
+  host: { class: 'document-page' },
   selector: 'app-changelog',
   imports: [Icon, LocalizedDatePipe],
   templateUrl: './changelog.html',
