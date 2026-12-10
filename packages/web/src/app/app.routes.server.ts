@@ -7,6 +7,7 @@ const staticPaths = [
   'services/creation',
   'services/renovation',
   'tools',
+  'who',
   'notes',
   'changelog',
   'legal',

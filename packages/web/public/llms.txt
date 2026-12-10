@@ -34,6 +34,7 @@ Contact : contact@froment.software
 
 - [Accueil](https://froment.software/fr): logiciels de Froment Software, création et rénovation de logiciels sous licence.
 - [Projets publics](https://froment.software/fr/tools): prototypes, démonstrations et sites publics de Sacha Froment.
+- [Qui](https://froment.software/fr/who): Sacha Froment, ingénieur logiciel, et ses liens : https://sacha.house, GitHub, LinkedIn.
 - [Notes techniques](https://froment.software/fr/notes): notes techniques, retours d'expérience et idées de Froment Software.
 - [Vingt-cinq ans d’agile, et comment faire du logiciel](https://froment.software/fr/notes/2026-11-comment-faire-du-logiciel): la position de Froment Software, publiée sur https://how.froment.software/fr/.
 - [Du commit à Nomad](https://froment.software/fr/notes/2026-09-du-commit-a-nomad): déploiement reproductible et traçable.

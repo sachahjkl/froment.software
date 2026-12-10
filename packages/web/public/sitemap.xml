@@ -41,6 +41,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/tools" />
   </url>
   <url>
+    <loc>https://froment.software/fr/who</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/who" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/who" />
+  </url>
+  <url>
+    <loc>https://froment.software/en/who</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/who" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/who" />
+  </url>
+  <url>
     <loc>https://froment.software/fr/notes</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/notes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/notes" />

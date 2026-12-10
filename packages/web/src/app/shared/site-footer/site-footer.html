@@ -4,6 +4,7 @@
     <div class="footer-bottom">
       <nav [attr.aria-label]="i18n.t('shell.legal_nav')">
         <ul>
+          <li><a [routerLink]="i18n.localizedPath('/who')">{{ i18n.t('nav.who') }}</a></li>
           <li><a [routerLink]="i18n.localizedPath('/notes')">{{ i18n.t('nav.notes') }}</a></li>
           <li>
             <a [routerLink]="i18n.localizedPath('/changelog')">{{ i18n.t('nav.changelog') }}</a>

@@ -1,0 +1,32 @@
+<section class="who page-section" aria-labelledby="who">
+  <header class="page-intro">
+    <h1 id="who" class="anchored-title">
+      <span>Sacha Froment</span><app-anchor-link fragment="who" />
+    </h1>
+  </header>
+  <div class="who-body">
+    <img
+      class="who-photo"
+      src="/sacha-froment.jpg"
+      width="508"
+      height="486"
+      [alt]="i18n.t('who.photo')"
+    />
+    <div class="who-text">
+      <p class="who-role">{{ i18n.t("who.role") }}</p>
+      <p>{{ i18n.t("who.lead") }}</p>
+      <p>{{ i18n.t("who.experience") }}</p>
+      <h2>{{ i18n.t("who.links") }}</h2>
+      <ul class="who-links">
+        @for (link of links(); track link.href) {
+        <li>
+          <a [href]="link.href" [attr.rel]="link.rel">{{ link.label }}</a>
+          @if (link.detail) {
+          <span>{{ link.detail }}</span>
+          }
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

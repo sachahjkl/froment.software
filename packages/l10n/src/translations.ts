@@ -130,6 +130,18 @@ export const translations = {
     'products.status.prototype': 'Prototype',
     'products.status.experiment': 'Expérimentation',
     'products.status.public': 'Espace public',
+    'nav.who': 'Qui',
+    'page.who': 'Qui | Froment Software',
+    'page.description.who':
+      'Sacha Froment, ingénieur logiciel, écrit les logiciels de Froment Software et les logiciels faits sur commande.',
+    'who.role': 'Ingénieur logiciel, fondateur de Froment Software',
+    'who.lead':
+      'Froment Software, c’est une personne. J’écris les logiciels de la suite et les logiciels faits sur commande, de la conception à la livraison.',
+    'who.experience':
+      'Plus de six ans sur des applications métier .NET et Angular : migrations de frameworks, tests et intégration continue plus rapides, performance des applications, design systems. Je mesure avant d’agir.',
+    'who.links': 'Ailleurs',
+    'who.site': 'Mon site personnel : projets, écrits et CV',
+    'who.photo': 'Sacha Froment',
     'services.quote.subject': 'Demande de devis',
     'services.quote.body':
       'Bonjour,\n\nNous souhaitons échanger au sujet du projet suivant :\n\n- Contexte :\n- Besoin :\n- Périmètre :\n- Contraintes techniques :\n- Échéance souhaitée :\n- Budget indicatif :\n\nMerci.',
@@ -475,6 +487,18 @@ export const translations = {
     'products.status.prototype': 'Prototype',
     'products.status.experiment': 'Experiment',
     'products.status.public': 'Public space',
+    'nav.who': 'Who',
+    'page.who': 'Who | Froment Software',
+    'page.description.who':
+      'Sacha Froment, software engineer, writes the programs of Froment Software and the software made to order.',
+    'who.role': 'Software engineer, founder of Froment Software',
+    'who.lead':
+      'Froment Software is one person. I write the programs of the suite and the software made to order, from the design to the delivery.',
+    'who.experience':
+      'More than six years on .NET and Angular business applications: framework migrations, faster tests and continuous integration, application performance, design systems. I measure before I act.',
+    'who.links': 'Elsewhere',
+    'who.site': 'My personal site: projects, writing and résumé',
+    'who.photo': 'Sacha Froment',
     'services.quote.subject': 'Quote request',
     'services.quote.body':
       'Hello,\n\nWe would like to discuss the following project:\n\n- Context:\n- Need:\n- Scope:\n- Technical constraints:\n- Desired deadline:\n- Approximate budget:\n\nThank you.',

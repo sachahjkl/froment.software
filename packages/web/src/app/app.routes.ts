@@ -62,6 +62,11 @@ const localizedChildren: Routes = [
     data: { titleKey: 'page.products', descriptionKey: 'page.description.products' },
   },
   {
+    path: 'who',
+    loadComponent: () => import('./pages/who/who').then((module) => module.Who),
+    data: { titleKey: 'page.who', descriptionKey: 'page.description.who' },
+  },
+  {
     path: 'notes',
     loadComponent: () => import('./pages/notes/notes').then((module) => module.Notes),
     data: { titleKey: 'page.notes', descriptionKey: 'page.description.notes' },
