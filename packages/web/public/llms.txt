@@ -24,7 +24,7 @@ Contact : contact@froment.software
 - [Trame](https://trame.froment.software): toolkit d'interface natif et rapide, en mode immédiat.
 - [lex](https://lex.modus.systems): langage typé et paresseux d'expressions et de déclarations.
 - [socle](https://socle.froment.software): éditeur de la configuration système NixOS.
-- [shojiwm-desktop](https://desktop.froment.software): environnement de bureau Wayland complet.
+- [Paravent](https://paravent.froment.software): environnement de bureau complet.
 ## Prestations
 
 - [Création de logiciels](https://froment.software/fr/services/creation): logiciel de bureau, application web ou outil interne écrit pour le client, livré avec son code source et une licence.

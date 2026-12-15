@@ -177,11 +177,11 @@ export class HomeComponent {
       image: '/projects/socle.png',
     },
     {
-      name: 'shojiwm-desktop',
-      description: this.i18n.t('home.projects.shojiwmdesktop.desc'),
-      cta: this.i18n.t('home.projects.shojiwmdesktop.cta'),
-      href: 'https://desktop.froment.software',
-      image: '/projects/shojiwm-desktop.png',
+      name: 'Paravent',
+      description: this.i18n.t('home.projects.paravent.desc'),
+      cta: this.i18n.t('home.projects.paravent.cta'),
+      href: 'https://paravent.froment.software',
+      image: '/projects/paravent.png',
     },
     {
       name: 'PetitPécule',
