@@ -19,8 +19,25 @@
   text-align: start;
 }
 
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+}
+
 .footer-copyright {
   color: var(--color-ink-soft);
+}
+
+.footer-origin {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.footer-origin svg {
+  flex: none;
 }
 
 .footer-bottom {
