@@ -2,28 +2,31 @@
 
 > Découvrez les logiciels de bureau de Froment Software. Téléchargez les applications et consultez les tarifs et les conditions de chaque licence.
 
-Le catalogue est disponible en français et en anglais. Paddle traite les achats de licences des logiciels du catalogue.
+Les 13 applications de bureau proposent un essai de sept jours. Atelier propose neuf applications en téléchargement sur Mac et les installe sous Linux et Windows. Ivoire, Socle et Wren se téléchargent séparément. Les achats de licences Tower sont suspendus.
+
+All 13 desktop apps offer a seven-day trial. Atelier offers nine apps for download on Mac and installs them on Linux and Windows. Download Ivoire, Socle and Wren separately. Tower licence purchases are paused.
 
 ## Logiciels
 
-- [atelier](https://froment.software/atelier/): High power tools for your desktop.
+- [Atelier](https://froment.software/atelier/): High power tools for your desktop.
 - [Tower](https://froment.software/tower/): client pour agents de code : opencode, Antigravity et les autres agents ACP.
-- [papier](https://froment.software/papier/): historique du presse-papiers.
-- [classeur](https://froment.software/classeur/): gestionnaire de fichiers.
-- [inspecteur](https://froment.software/inspecteur/): moniteur de processus et du système.
-- [cliche](https://froment.software/cliche/): captures et enregistrements d'écran.
-- [feuille](https://froment.software/feuille/): lecteur, annotateur et éditeur de PDF.
-- [plume](https://froment.software/plume/): éditeur de texte et de code.
-- [galerie](https://froment.software/galerie/): visionneuse d'images et retouches simples.
-- [ardoise](https://froment.software/ardoise/): terminal : chaque session, sur cet ordinateur et sur les autres.
-- [Wren](https://froment.software/wren/): navigateur web où WebAssembly exécute tout. Vendu en licence.
+- [Papier](https://froment.software/papier/): historique du presse-papiers.
+- [Classeur](https://froment.software/classeur/): gestionnaire de fichiers.
+- [Inspecteur](https://froment.software/inspecteur/): moniteur de processus et du système.
+- [Cliche](https://froment.software/cliche/): captures et enregistrements d'écran.
+- [Feuille](https://froment.software/feuille/): lecteur, annotateur et éditeur de PDF.
+- [Plume](https://froment.software/plume/): éditeur de texte et de code.
+- [Galerie](https://froment.software/galerie/): visionneuse d'images et retouches simples.
+- [Ardoise](https://froment.software/ardoise/): client de terminal pour Rex.
+- [Ivoire](https://froment.software/ivoire/): jouez du piano, travaillez des standards de jazz et enregistrez vos interprétations. Les nouveaux essais donnent accès à toutes les fonctions pendant sept jours. Les essais de 30 jours en cours gardent leur date de fin. Les licences existantes restent valides.
+  Play piano, practise jazz standards and record your performances. New trials include all features for seven days. Existing 30-day trials keep their original end date. Existing licences remain valid.
+- [Socle](https://froment.software/socle/): éditeur de la configuration système NixOS.
+- [Wren](https://froment.software/wren/): navigateur web.
 - [modus](https://modus.systems): système d'exploitation rapide et modulaire, isolé par défaut, sous licence MIT.
 - [Formula](https://formula.modus.systems): langage de programmation bas niveau, orienté données.
 - [Trame](https://froment.software/trame/): toolkit d'interface natif et rapide, en mode immédiat.
 - [lex](https://lex.modus.systems): langage typé et paresseux d'expressions et de déclarations.
-- [socle](https://froment.software/socle/): éditeur de la configuration système NixOS.
 - [Paravent](https://froment.software/paravent/): environnement de bureau complet.
-- [Ivoire](https://froment.software/ivoire/): piano, standards de jazz et enregistrement MIDI.
 
 ## Pages publiques
 
