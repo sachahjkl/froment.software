@@ -29,9 +29,7 @@ export const makeMarketingServerLayer = (options: {
         if (request.method !== 'GET' && request.method !== 'HEAD') return yield* application;
         const url = new URL(request.url, options.publicOrigin);
         if (/^\/(?:fr|en)\/services\/(?:creation|renovation)\/?$/.test(url.pathname)) {
-          return HttpServerResponse.redirect(`https://sacha.house/${url.search}#services`, {
-            status: 301,
-          });
+          return HttpServerResponse.empty({ status: 410 });
         }
         if (/^\/(?:fr|en)\/who\/?$/.test(url.pathname)) {
           return HttpServerResponse.redirect(`https://sacha.house/${url.search}`, { status: 301 });
