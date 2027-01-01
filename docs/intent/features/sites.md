@@ -7,6 +7,8 @@ Une copie dans la compilation de la vitrine imposerait de la republier à chaque
 Chaque site garde son domaine personnalisé sur GitHub Pages. Cloudflare redirige les visiteurs vers la vitrine.
 La vitrine demande les fichiers avec `X-Froment-Pages: origin`. Cloudflare transmet ces requêtes à GitHub.
 Cet en-tête évite une boucle de redirection. Il ne donne aucun droit : tous les fichiers sont publics.
+Dans l’image Nix, Node utilise le fichier de certificats de `cacert` indiqué par `SSL_CERT_FILE`.
+Sans ce chemin, la vérification TLS des sites échoue même si l’image contient les certificats.
 La vitrine refuse les redirections externes. Le retrait des domaines personnalisés imposerait une interruption pendant la reconfiguration de GitHub Pages.
 
 Les paramètres restent dans le navigateur, notamment au retour de paiement. GitHub reçoit uniquement le chemin du fichier.

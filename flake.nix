@@ -126,6 +126,7 @@
           Env = [
             "HOME=/home/froment"
             "PATH=${lib.makeBinPath [application]}"
+            "SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt"
             "TMPDIR=/tmp"
           ];
           ExposedPorts."3000/tcp" = {};
