@@ -8,6 +8,7 @@ import changelogText from '../../../CHANGELOG.md';
 import { changelogFeed } from './changelog/feed.js';
 import { filigraneResponse, isFiligraneRequest } from './filigrane/filigrane.js';
 import { notesFeed } from './notes/feed.js';
+import { productResponse } from './products.js';
 
 const releases = parseChangelog(changelogText);
 import { Deployment, DeploymentLive } from './deployment/deployment.js';
@@ -18,14 +19,18 @@ export const makeMarketingServerLayer = (options: {
   readonly publicOrigin: string;
   readonly backofficeOrigin: string;
   readonly staticRoot: string;
+  readonly pagesProjects: string;
   readonly runtimeConfig: PublicRuntimeConfigValue;
 }) =>
   HttpRouter.serve(HttpStaticServer.layer({ root: options.staticRoot, index: 'index.html' }), {
     middleware: (application) =>
       Effect.gen(function* () {
         const request = yield* HttpServerRequest.HttpServerRequest;
-        if (request.method !== 'GET') return yield* application;
+        if (request.method !== 'GET' && request.method !== 'HEAD') return yield* application;
         const url = new URL(request.url, options.publicOrigin);
+        const product = productResponse(url, request.headers, request.method, options);
+        if (product) return yield* product;
+        if (request.method !== 'GET') return yield* application;
         if (url.pathname === '/api/health') return HttpServerResponse.jsonUnsafe({ status: 'ok' });
         if (url.pathname === '/api/version') {
           const deployment = yield* Deployment;
@@ -88,6 +93,7 @@ export const MarketingServerLive = Layer.unwrap(
       port,
       publicOrigin: publicUrl.origin,
       backofficeOrigin: runtime.marketing.backofficeOrigin,
+      pagesProjects: runtime.marketing.pagesProjects,
       staticRoot,
       runtimeConfig: { ...runtime.application, commit: deployment.metadata.commit },
     });

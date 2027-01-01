@@ -1,0 +1,64 @@
+import { Effect } from 'effect';
+import { HttpServerResponse } from 'effect/http';
+import { afterEach, expect, it, vi } from 'vitest';
+import { productResponse } from './products.js';
+
+const publicOrigin = 'https://froment.software';
+
+async function get(path: string, host = 'froment.software', pagesProjects = '') {
+  const result = productResponse(new URL(path, publicOrigin), { host }, 'GET', {
+    publicOrigin,
+    pagesProjects,
+  });
+  if (!result) throw new Error(`Unknown product: ${path}`);
+  return HttpServerResponse.toWeb(await Effect.runPromise(result));
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+it('preserves the path and query for old hosts and missing slashes', async () => {
+  const old = await get('/classic/changelog/?a=%2B&b=2', 'ocn.froment.software');
+  expect(old.status).toBe(308);
+  expect(old.headers.get('location')).toBe(`${publicOrigin}/tower/classic/changelog/?a=%2B&b=2`);
+  const root = await get('/tower?lang=en');
+  expect(root.headers.get('location')).toBe('/tower/?lang=en');
+});
+
+it('keeps the transaction in the browser and rewrites public addresses', async () => {
+  const source = vi.fn(
+    async () =>
+      new Response(
+        '<link rel="canonical" href="https://tower.froment.software/thanks/"><img src="/logo.png">',
+        { headers: { 'content-type': 'text/html' } },
+      ),
+  );
+  vi.stubGlobal('fetch', source);
+  const page = await get('/tower/thanks/?txn=example', 'froment.software', 'tower');
+  expect(source).toHaveBeenCalledWith(
+    'https://sachahjkl.github.io/tower/thanks/',
+    expect.objectContaining({ redirect: 'manual' }),
+  );
+  expect(await page.text()).toBe(
+    '<link rel="canonical" href="https://froment.software/tower/thanks/"><img src="/tower/logo.png">',
+  );
+});
+
+it('keeps redirects within the selected site and rejects a Pages redirect loop', async () => {
+  vi.stubGlobal('fetch', async () =>
+    Response.redirect('https://tower.froment.software/classic/', 301),
+  );
+  const page = await get('/tower/classic?x=1');
+  expect(page.headers.get('location')).toBe('/tower/classic/?x=1');
+  const loop = await get('/tower/classic', 'froment.software', 'tower');
+  expect(loop.status).toBe(502);
+});
+
+it('leaves other paths to the marketing server', () => {
+  for (const path of ['/en', '/fr', '/tower-extra/', '/api/version', '/example/']) {
+    expect(
+      productResponse(new URL(path, publicOrigin), {}, 'GET', { publicOrigin, pagesProjects: '' }),
+    ).toBeUndefined();
+  }
+});

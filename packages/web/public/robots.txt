@@ -2,3 +2,19 @@ User-agent: *
 Allow: /
 
 Sitemap: https://froment.software/sitemap.xml
+Sitemap: https://froment.software/agora/sitemap.xml
+Sitemap: https://froment.software/ardoise/sitemap.xml
+Sitemap: https://froment.software/atelier/sitemap.xml
+Sitemap: https://froment.software/classeur/sitemap.xml
+Sitemap: https://froment.software/cliche/sitemap.xml
+Sitemap: https://froment.software/feuille/sitemap.xml
+Sitemap: https://froment.software/galerie/sitemap.xml
+Sitemap: https://froment.software/inspecteur/sitemap.xml
+Sitemap: https://froment.software/ivoire/sitemap.xml
+Sitemap: https://froment.software/papier/sitemap.xml
+Sitemap: https://froment.software/paravent/sitemap.xml
+Sitemap: https://froment.software/plume/sitemap.xml
+Sitemap: https://froment.software/socle/sitemap.xml
+Sitemap: https://froment.software/tower/sitemap.xml
+Sitemap: https://froment.software/trame/sitemap.xml
+Sitemap: https://froment.software/wren/sitemap.xml

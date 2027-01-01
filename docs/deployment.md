@@ -157,6 +157,59 @@ Après le déploiement, vérifiez les points suivants :
 
 `SITE_PHASE=live` affiche la vitrine publique.
 
+## Sites produits
+
+Chaque dépôt garde son déploiement GitHub Pages. Ivoire publie la branche `main` de `ivoire.froment.software`.
+Les autres dépôts utilisent `.github/workflows/pages.yml`. La liste des préfixes se trouve dans `packages/marketing/src/products.ts`.
+
+### Avant la bascule
+
+1. Vérifiez que `/api/health` répond sur la vitrine et en préproduction.
+2. Gardez les domaines personnalisés de GitHub Pages. Laissez `PAGES_PROJECTS` vide.
+3. Vérifiez les scripts de chaque produit. Ils partagent désormais l’origine de la vitrine.
+4. Déployez les autorisations CORS des services de licence. Conservez les anciennes origines.
+5. Pour chaque boutique active, vérifiez `OPTIONS /licence` avec `Origin: https://froment.software`.
+   La réponse doit contenir `Access-Control-Allow-Origin: https://froment.software`.
+6. Après la CI, comparez `/api/version` en préproduction au commit prévu.
+7. Testez `/tower/`, `/tower/classic/changelog/`, les images, le flux Atom et le sitemap.
+8. Vérifiez les autres préfixes, les liens des accueils `/fr` et `/en` et les sitemaps de `robots.txt`.
+9. Après validation, lancez `Deploy production`. Vérifiez les mêmes URL publiques avant de déplacer les domaines.
+
+### Paddle
+
+Les boutiques actives sont Classeur, Cliche, Feuille, Inspecteur, Ivoire, Papier et Wren.
+Les cinq premières configurations hors Ivoire et Wren sont dans `trame/licence-worker/products`.
+Wren utilise `licence/worker/wrangler.jsonc`. Le générateur `ivoire/tools/shop` produit la configuration d’Ivoire.
+
+1. Vérifiez l’approbation de `froment.software` dans Paddle.
+2. Vérifiez les adresses de vente, des conditions, des remboursements et de la confidentialité pour chaque produit.
+3. Testez `/<produit>/pricing/` et `/<produit>/thanks/?txn=…` avec une transaction de test.
+4. Vérifiez la reprise sur `/ivoire/checkout/?_ptxn=…`. Elle doit conserver la transaction.
+5. Vérifiez le lien de paiement par défaut du compte avant de le modifier. Plusieurs produits le partagent.
+6. Conservez les webhooks `/paddle/webhook` des services de licence. Les chemins de la vitrine concernent le navigateur.
+
+Gardez les ventes de Tower suspendues. L’ancien service OpenCode Native utilise le même identifiant de tarif et un autre format de licence.
+Avant toute réouverture, vérifiez le service Tower, le format `TWR1` et la livraison du fichier `.towerlicence`.
+
+### Anciens domaines
+
+**Attention :** si la vitrine lit encore les fichiers sur un ancien domaine, sa redirection crée une boucle.
+Prévoyez une fenêtre de bascule pour le retrait du domaine personnalisé et la propagation de GitHub Pages.
+
+1. Commencez par Tower. Préparez le certificat et la route HTTPS de l’ancien domaine vers la vitrine.
+2. Vérifiez le CNAME géré dans `nixconfig/hosts/homelab/routes.mod.nix` avant de modifier le DNS.
+3. Retirez le domaine personnalisé dans GitHub Pages. Pour Ivoire, retirez aussi le fichier `CNAME` de la branche publiée.
+4. Vérifiez que `https://sachahjkl.github.io/<dépôt>/` répond directement, sans redirection vers l’ancien domaine.
+5. Ajoutez le préfixe à `PAGES_PROJECTS` dans les tâches Nomad de préproduction et de production.
+   Séparez les préfixes par des virgules sans espaces. Pour Ivoire, utilisez `ivoire`.
+6. Vérifiez la nouvelle origine et les liens profonds. Activez ensuite la route en conservant l’en-tête `Host`.
+7. Vérifiez la réponse 308 et les paramètres. Conservez les alias `ocn` vers Tower et `desktop` vers Paravent.
+8. Si les contrôles passent, répétez ces étapes pour chaque domaine.
+
+En cas d’échec, désactivez la redirection. Restaurez le domaine GitHub Pages et son DNS.
+Après vérification du certificat et des fichiers, retirez le préfixe de `PAGES_PROJECTS`.
+Conservez les deux origines de licence pendant le retour arrière.
+
 ## Retour arrière
 
 Pour une erreur applicative sans migration, restaurez la version Nomad précédente.

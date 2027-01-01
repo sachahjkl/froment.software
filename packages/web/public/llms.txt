@@ -8,23 +8,23 @@ Contact : contact@froment.software
 
 ## Logiciels
 
-- [atelier](https://atelier.froment.software): High power tools for your desktop.
-- [Tower](https://tower.froment.software): client pour agents de code : opencode, Antigravity et les autres agents ACP.
-- [papier](https://papier.froment.software): historique du presse-papiers.
-- [classeur](https://classeur.froment.software): gestionnaire de fichiers.
-- [inspecteur](https://inspecteur.froment.software): moniteur de processus et du système.
-- [cliche](https://cliche.froment.software): captures et enregistrements d'écran.
-- [feuille](https://feuille.froment.software): lecteur, annotateur et éditeur de PDF.
-- [plume](https://plume.froment.software): éditeur de texte et de code.
-- [galerie](https://galerie.froment.software): visionneuse d'images et retouches simples.
-- [ardoise](https://ardoise.froment.software): terminal : chaque session, sur cet ordinateur et sur les autres.
-- [Wren](https://wren.froment.software): navigateur web où WebAssembly exécute tout. Vendu en licence.
+- [atelier](https://froment.software/atelier/): High power tools for your desktop.
+- [Tower](https://froment.software/tower/): client pour agents de code : opencode, Antigravity et les autres agents ACP.
+- [papier](https://froment.software/papier/): historique du presse-papiers.
+- [classeur](https://froment.software/classeur/): gestionnaire de fichiers.
+- [inspecteur](https://froment.software/inspecteur/): moniteur de processus et du système.
+- [cliche](https://froment.software/cliche/): captures et enregistrements d'écran.
+- [feuille](https://froment.software/feuille/): lecteur, annotateur et éditeur de PDF.
+- [plume](https://froment.software/plume/): éditeur de texte et de code.
+- [galerie](https://froment.software/galerie/): visionneuse d'images et retouches simples.
+- [ardoise](https://froment.software/ardoise/): terminal : chaque session, sur cet ordinateur et sur les autres.
+- [Wren](https://froment.software/wren/): navigateur web où WebAssembly exécute tout. Vendu en licence.
 - [modus](https://modus.systems): système d'exploitation rapide et modulaire, isolé par défaut, sous licence MIT.
 - [Formula](https://formula.modus.systems): langage de programmation bas niveau, orienté données.
-- [Trame](https://trame.froment.software): toolkit d'interface natif et rapide, en mode immédiat.
+- [Trame](https://froment.software/trame/): toolkit d'interface natif et rapide, en mode immédiat.
 - [lex](https://lex.modus.systems): langage typé et paresseux d'expressions et de déclarations.
-- [socle](https://socle.froment.software): éditeur de la configuration système NixOS.
-- [Paravent](https://paravent.froment.software): environnement de bureau complet.
+- [socle](https://froment.software/socle/): éditeur de la configuration système NixOS.
+- [Paravent](https://froment.software/paravent/): environnement de bureau complet.
 ## Prestations
 
 - [Création de logiciels](https://froment.software/fr/services/creation): logiciel de bureau, application web ou outil interne écrit pour le client, livré avec son code source et une licence.
