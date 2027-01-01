@@ -185,7 +185,8 @@ Wren utilise `licence/worker/wrangler.jsonc`. Le générateur `ivoire/tools/shop
 2. Vérifiez les adresses de vente, des conditions, des remboursements et de la confidentialité pour chaque produit.
 3. Testez `/<produit>/pricing/` et `/<produit>/thanks/?txn=…` avec une transaction de test.
 4. Vérifiez la reprise sur `/ivoire/checkout/?_ptxn=…`. Elle doit conserver la transaction.
-5. Vérifiez le lien de paiement par défaut du compte avant de le modifier. Plusieurs produits le partagent.
+5. Après approbation du domaine, configurez `https://froment.software/checkout/` comme lien de paiement par défaut.
+   Lors d’un changement de tarif, vérifiez la correspondance avec le produit dans `packages/web/public/checkout/index.html`.
 6. Conservez les webhooks `/paddle/webhook` des services de licence. Les chemins de la vitrine concernent le navigateur.
 
 Gardez les ventes de Tower suspendues. L’ancien service OpenCode Native utilise le même identifiant de tarif et un autre format de licence.

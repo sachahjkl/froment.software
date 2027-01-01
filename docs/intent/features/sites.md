@@ -12,3 +12,11 @@ La vitrine refuse les redirections externes. Le retrait des domaines personnalis
 Les paramètres restent dans le navigateur, notamment au retour de paiement. GitHub reçoit uniquement le chemin du fichier.
 La vitrine adapte les adresses publiques dans les documents. Chaque site garde son sitemap sous son préfixe.
 Les scripts des produits partagent désormais l’origine de la vitrine. Seuls les dépôts approuvés peuvent figurer dans la liste.
+
+## Reprise d’un paiement
+
+Paddle associe un seul lien par défaut au compte. Les anciennes commandes pointent vers la page des prix de Wren.
+Avec `_ptxn`, la vitrine ouvre la commande existante sur `/checkout/`. Sans ce paramètre, la page des prix garde son rôle.
+La page commune laisse Paddle identifier le tarif. Elle refuse les tarifs inconnus et les commandes de plusieurs produits.
+Elle ouvre la page de licence du produit uniquement si Paddle confirme la même transaction.
+Chaque service de licence vérifie le paiement de son côté. La page commune ne crée ni commande ni licence.

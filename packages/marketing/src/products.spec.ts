@@ -25,6 +25,12 @@ it('preserves the path and query for old hosts and missing slashes', async () =>
   expect(root.headers.get('location')).toBe('/tower/?lang=en');
 });
 
+it('resumes orders from the former shared Paddle link', async () => {
+  const order = await get('/wren/pricing/?_ptxn=txn_example&lang=en');
+  expect(order.headers.get('location')).toBe('/checkout/?_ptxn=txn_example&lang=en');
+  expect(order.headers.get('cache-control')).toBe('no-store');
+});
+
 it('keeps the transaction in the browser and rewrites public addresses', async () => {
   const source = vi.fn(
     async () =>

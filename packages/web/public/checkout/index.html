@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Resume payment · Froment Software</title>
+    <style>
+      body {
+        color-scheme: light dark;
+        margin: 12vh auto;
+        padding: 0 1.5rem;
+        max-width: 32rem;
+        font:
+          1.125rem/1.5 system-ui,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="/">Froment Software</a>
+    <h1>Resume payment</h1>
+    <p role="status" id="status">Open the payment link in your order email to continue.</p>
+    <script>
+      const prices = new Map([
+        ["pri_01m7fyaky9wrzkd5zk9h6xsz3e", "classeur"],
+        ["pri_01m7fyasmyjra4t0qsx91zpaxx", "cliche"],
+        ["pri_01m7mjektq8b49e041ppps7tv3", "feuille"],
+        ["pri_01m7fyapvwx2x8qa5m20sbxyjf", "inspecteur"],
+        ["pri_01m9z7004ny1rr7fy0gjsmyy3e", "ivoire"],
+        ["pri_01m7fyah37tdgnpsxs8kh5ss03", "papier"],
+        ["pri_01m6kfkhzrwvx28tr378f8ztr3", "wren"],
+      ]);
+      const message = document.getElementById("status");
+      const transactions = new URLSearchParams(location.search).getAll("_ptxn");
+      const transaction = transactions[0];
+      if (transactions.length === 1 && /^txn_[a-z0-9]{26}$/.test(transaction)) {
+        message.textContent = "Opening your order…";
+        const script = document.createElement("script");
+        script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+        script.onerror = () => {
+          message.textContent = "Paddle did not load. Reload this page to try again.";
+        };
+        let product;
+        // Paddle.js opens the existing transaction from _ptxn during initialization.
+        script.onload = () =>
+          Paddle.Initialize({
+            token: "live_94f3436643aeb13792a8af513c7",
+            eventCallback({ name, data }) {
+              if (name === "checkout.loaded" || name === "checkout.updated") {
+                product =
+                  data?.transaction_id === transaction && data.items?.length === 1
+                    ? prices.get(data.items[0].price_id)
+                    : undefined;
+                if (!product) {
+                  Paddle.Checkout.close();
+                  message.textContent =
+                    "This order does not match an active product. Contact contact@froment.software.";
+                  return;
+                }
+                message.textContent = "Complete your payment in Paddle to receive your license.";
+              } else if (
+                name === "checkout.completed" &&
+                product &&
+                data?.transaction_id === transaction
+              ) {
+                location.replace(`/${product}/thanks/?txn=${transaction}`);
+              } else if (name === "checkout.error" || name === "checkout.closed") {
+                message.textContent = "Check your order status before trying again.";
+              }
+            },
+          });
+        document.head.append(script);
+      }
+    </script>
+  </body>
+</html>

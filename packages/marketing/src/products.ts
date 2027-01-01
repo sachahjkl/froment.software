@@ -67,6 +67,18 @@ export function productResponse(
     return Effect.succeed(Response.redirect(prefix + url.search, { status: 308 }));
   }
   const path = url.pathname.slice(prefix.length);
+  // Paddle used the Wren pricing page for orders from every product.
+  if (
+    product === 'wren' &&
+    /^pricing(?:\/(?:index\.html)?)?$/.test(path) &&
+    url.searchParams.has('_ptxn')
+  ) {
+    return Effect.succeed(
+      Response.redirect('/checkout/' + url.search, {
+        headers: { 'cache-control': 'no-store' },
+      }),
+    );
+  }
   if (product === 'ivoire' && path === 'sitemap.xml') {
     const entries = ivoirePages.map(
       (page) => `<url><loc>https://froment.software/ivoire/${page}</loc></url>`,
