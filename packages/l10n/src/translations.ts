@@ -114,8 +114,6 @@ export const translations = {
     'home.projects.ivoire.desc':
       'Jouez du piano, travaillez des standards de jazz et enregistrez vos interprétations.',
     'home.projects.ivoire.cta': 'Ouvrir Ivoire dans un nouvel onglet',
-    'home.projects.agora.desc': 'Observez les échanges et les conflits dans une société simulée.',
-    'home.projects.agora.cta': 'Ouvrir agora dans un nouvel onglet',
     'home.suite.title': 'Suite de bureau',
     'home.suite.lead':
       'Un seul téléchargement : atelier installe les autres programmes, puis chacun se met à jour seul.',
@@ -398,8 +396,6 @@ export const translations = {
     'home.projects.ivoire.desc':
       'Play piano, practise jazz standards and record your own performances.',
     'home.projects.ivoire.cta': 'Open Ivoire in a new tab',
-    'home.projects.agora.desc': 'Watch trade and conflict emerge in a simulated society.',
-    'home.projects.agora.cta': 'Open agora in a new tab',
     'home.suite.title': 'Desktop suite',
     'home.suite.lead':
       'One download: atelier installs the other programs, then each one updates itself.',

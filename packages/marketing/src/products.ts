@@ -2,7 +2,6 @@ import { Effect } from 'effect';
 import { HttpServerResponse as Response } from 'effect/http';
 
 const products = new Set([
-  'agora',
   'ardoise',
   'atelier',
   'classeur',

@@ -133,13 +133,6 @@ export class HomeComponent {
       image: '/projects/ivoire.png',
     },
     {
-      name: 'agora',
-      description: this.i18n.t('home.projects.agora.desc'),
-      cta: this.i18n.t('home.projects.agora.cta'),
-      href: 'https://froment.software/agora/',
-      image: '/projects/agora.png',
-    },
-    {
       name: 'Wren',
       description: this.i18n.t('home.projects.wren.desc'),
       cta: this.i18n.t('home.projects.wren.cta'),

@@ -24,7 +24,6 @@ Le catalogue est disponible en français et en anglais. Paddle traite les achats
 - [socle](https://froment.software/socle/): éditeur de la configuration système NixOS.
 - [Paravent](https://froment.software/paravent/): environnement de bureau complet.
 - [Ivoire](https://froment.software/ivoire/): piano, standards de jazz et enregistrement MIDI.
-- [agora](https://froment.software/agora/): simulation d’une société et de ses échanges.
 
 ## Pages publiques
 

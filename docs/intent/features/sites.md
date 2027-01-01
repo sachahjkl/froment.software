@@ -1,6 +1,7 @@
 # Sites produits
 
 Chaque dépôt publie ses fichiers sur GitHub Pages à son rythme. La vitrine réserve un préfixe par produit.
+La liste des produits détermine les sites publiés sur le domaine principal. Un projet retiré garde son déploiement indépendant.
 Elle conserve le chemin interne, y compris les langues, les pages classiques et les fichiers de téléchargement.
 Une copie dans la compilation de la vitrine imposerait de la republier à chaque changement de produit.
 
