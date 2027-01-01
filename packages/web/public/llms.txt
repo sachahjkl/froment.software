@@ -1,10 +1,8 @@
 # Froment Software
 
-> Froment Software vend des licences de logiciels : ses propres logiciels, et des logiciels créés ou rénovés pour ses clients.
+> Découvrez les logiciels de bureau de Froment Software. Téléchargez les applications et consultez les tarifs et les conditions de chaque licence.
 
-Froment Software est la micro-entreprise de Sacha Froment. Le site présente les logiciels, les prestations, les projets publics et des notes techniques. L'interface est publiée en français et propose une traduction anglaise dans le navigateur.
-
-Contact : contact@froment.software
+Le catalogue est disponible en français et en anglais. Paddle traite les achats de licences des logiciels du catalogue.
 
 ## Logiciels
 
@@ -25,26 +23,24 @@ Contact : contact@froment.software
 - [lex](https://lex.modus.systems): langage typé et paresseux d'expressions et de déclarations.
 - [socle](https://froment.software/socle/): éditeur de la configuration système NixOS.
 - [Paravent](https://froment.software/paravent/): environnement de bureau complet.
-## Prestations
-
-- [Création de logiciels](https://froment.software/fr/services/creation): logiciel de bureau, application web ou outil interne écrit pour le client, livré avec son code source et une licence.
-- [Rénovation de logiciels métier](https://froment.software/fr/services/renovation): réécriture d'un logiciel métier existant en une nouvelle version plus rapide et plus simple à utiliser, livrée sous licence.
+- [Ivoire](https://froment.software/ivoire/): piano, standards de jazz et enregistrement MIDI.
+- [agora](https://froment.software/agora/): simulation d’une société et de ses échanges.
 
 ## Pages publiques
 
-- [Accueil](https://froment.software/fr): logiciels de Froment Software, création et rénovation de logiciels sous licence.
-- [Projets publics](https://froment.software/fr/tools): prototypes, démonstrations et sites publics de Sacha Froment.
-- [Qui](https://froment.software/fr/who): Sacha Froment, ingénieur logiciel, et ses liens : https://sacha.house, GitHub, LinkedIn.
+- [Accueil](https://froment.software/fr): catalogue des logiciels et téléchargements.
+- [Projets publics](https://froment.software/fr/tools): prototypes et démonstrations.
+- [Versions](https://froment.software/fr/changelog): historique du site.
 - [Notes techniques](https://froment.software/fr/notes): notes techniques, retours d'expérience et idées de Froment Software.
-- [Vingt-cinq ans d’agile, et comment faire du logiciel](https://froment.software/fr/notes/2026-11-comment-faire-du-logiciel): la position de Froment Software, publiée sur https://how.froment.software/fr/.
-- [Du commit à Nomad](https://froment.software/fr/notes/2026-09-du-commit-a-nomad): déploiement reproductible et traçable.
 
 ## Notes
 
+- [Vingt-cinq ans d’agile, et comment faire du logiciel](https://froment.software/fr/notes/2026-11-comment-faire-du-logiciel): la position de Froment Software, publiée sur https://how.froment.software/fr/.
+- [Du commit à Nomad](https://froment.software/fr/notes/2026-09-du-commit-a-nomad): déploiement reproductible et traçable.
 - [De Nix à Grafana : exploiter Froment Software en production](https://froment.software/fr/notes/2026-08-production-observabilite): construction reproductible, résolution des secrets et trajet des journaux et traces.
 - [Sessions, jetons et audit : la sécurité de Froment Software](https://froment.software/fr/notes/2026-08-securite-authentification): parcours d'une identité, de la connexion PASETO à la corrélation des événements d'audit.
 - [De l'API au PDF : l'architecture de Froment Software](https://froment.software/fr/notes/2026-08-architecture-effect): monorepo, contrats Effect, modèle SQLite et chaîne documentaire vérifiable.
-- [Froment Software arrive sur le marché](https://froment.software/fr/notes/2026-08-froment-software-arrive): présentation de Froment Software : licences de ses logiciels, création et rénovation de logiciels sous licence.
+- [Froment Software arrive sur le marché](https://froment.software/fr/notes/2026-08-froment-software-arrive): Wren, Tower et leurs licences.
 
 ## API
 

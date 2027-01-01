@@ -247,12 +247,6 @@ h2 {
   font-size: 1.05rem;
 }
 
-.feature strong {
-  color: $brand-deep;
-  font-size: 1rem;
-}
-
-:host-context([data-theme="dark"]) .feature strong,
 :host-context([data-theme="dark"]) .news-head strong {
   color: $brand;
 }

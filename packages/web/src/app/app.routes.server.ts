@@ -4,10 +4,7 @@ import { noteSlugs } from './notes/notes';
 const languages = ['fr', 'en'] as const;
 const staticPaths = [
   '',
-  'services/creation',
-  'services/renovation',
   'tools',
-  'who',
   'notes',
   'changelog',
   'legal',

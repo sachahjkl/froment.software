@@ -36,35 +36,10 @@ const localizedChildren: Routes = [
     },
   },
   {
-    path: 'services/creation',
-    loadComponent: () =>
-      import('./pages/service-detail/service-detail').then((module) => module.ServiceDetail),
-    data: {
-      offer: 'creation',
-      titleKey: 'page.service.creation',
-      descriptionKey: 'page.description.service.creation',
-    },
-  },
-  {
-    path: 'services/renovation',
-    loadComponent: () =>
-      import('./pages/service-detail/service-detail').then((module) => module.ServiceDetail),
-    data: {
-      offer: 'renovation',
-      titleKey: 'page.service.renovation',
-      descriptionKey: 'page.description.service.renovation',
-    },
-  },
-  {
     path: 'tools',
     loadComponent: () =>
       import('./pages/tools/tools.component').then((module) => module.ToolsComponent),
     data: { titleKey: 'page.products', descriptionKey: 'page.description.products' },
-  },
-  {
-    path: 'who',
-    loadComponent: () => import('./pages/who/who').then((module) => module.Who),
-    data: { titleKey: 'page.who', descriptionKey: 'page.description.who' },
   },
   {
     path: 'notes',
