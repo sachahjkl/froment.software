@@ -50,10 +50,10 @@ export class HomeComponent {
     return this.i18n.tf('home.news.more', { count });
   }
 
-  // The desktop suite is what atelier installs: a fact, not a ranking.
+  // Atelier lists the same apps on Mac, where users install them manually.
   protected readonly suite = computed<readonly Project[]>(() => [
     {
-      name: 'atelier',
+      name: 'Atelier',
       description: this.i18n.t('home.projects.atelier.desc'),
       cta: this.i18n.t('home.projects.atelier.cta'),
       href: 'https://froment.software/atelier/',
@@ -67,56 +67,56 @@ export class HomeComponent {
       image: '/projects/tower.png',
     },
     {
-      name: 'papier',
+      name: 'Papier',
       description: this.i18n.t('home.projects.papier.desc'),
       cta: this.i18n.t('home.projects.papier.cta'),
       href: 'https://froment.software/papier/',
       image: '/projects/papier.png',
     },
     {
-      name: 'classeur',
+      name: 'Classeur',
       description: this.i18n.t('home.projects.classeur.desc'),
       cta: this.i18n.t('home.projects.classeur.cta'),
       href: 'https://froment.software/classeur/',
       image: '/projects/classeur.png',
     },
     {
-      name: 'inspecteur',
+      name: 'Inspecteur',
       description: this.i18n.t('home.projects.inspecteur.desc'),
       cta: this.i18n.t('home.projects.inspecteur.cta'),
       href: 'https://froment.software/inspecteur/',
       image: '/projects/inspecteur.png',
     },
     {
-      name: 'cliche',
+      name: 'Cliche',
       description: this.i18n.t('home.projects.cliche.desc'),
       cta: this.i18n.t('home.projects.cliche.cta'),
       href: 'https://froment.software/cliche/',
       image: '/projects/cliche.png',
     },
     {
-      name: 'feuille',
+      name: 'Feuille',
       description: this.i18n.t('home.projects.feuille.desc'),
       cta: this.i18n.t('home.projects.feuille.cta'),
       href: 'https://froment.software/feuille/',
       image: '/projects/feuille.png',
     },
     {
-      name: 'plume',
+      name: 'Plume',
       description: this.i18n.t('home.projects.plume.desc'),
       cta: this.i18n.t('home.projects.plume.cta'),
       href: 'https://froment.software/plume/',
       image: '/projects/plume.png',
     },
     {
-      name: 'galerie',
+      name: 'Galerie',
       description: this.i18n.t('home.projects.galerie.desc'),
       cta: this.i18n.t('home.projects.galerie.cta'),
       href: 'https://froment.software/galerie/',
       image: '/projects/galerie.png',
     },
     {
-      name: 'ardoise',
+      name: 'Ardoise',
       description: this.i18n.t('home.projects.ardoise.desc'),
       cta: this.i18n.t('home.projects.ardoise.cta'),
       href: 'https://froment.software/ardoise/',

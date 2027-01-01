@@ -7,7 +7,7 @@ L’accueil parle la même langue que les sites des logiciels (atelier, papier) 
 1. **En-tête** : logo, nom et slogan.
 2. **Actions** : le premier bouton ouvre la page de téléchargement d’atelier. Le second permet de contacter l’éditeur.
 3. **Capture d’atelier** : la suite entière en une image.
-4. **Suite de bureau** : ce qu’atelier installe. Le classement est un fait, pas un jugement.
+4. **Suite de bureau** : Atelier et les neuf applications de son catalogue. Atelier propose leur téléchargement sur Mac et les installe sous Linux et Windows.
 5. **Quoi de neuf** : les trois dernières versions, lues dans `CHANGELOG.md` (`app/releases.ts`, partagé avec la page des versions).
 
 ## Décisions
@@ -28,7 +28,7 @@ L’accueil parle la même langue que les sites des logiciels (atelier, papier) 
 
 - **Une preuve chiffrée par la barre d’état de Wren.** La capture de Wren était obsolète, donc ses mesures aussi. Aucun chiffre n’apparaît tant qu’il n’existe pas de mesure à jour.
 - **Une page épurée en liste.** Jugée trop nue : l’adresse seule à droite du nom ne faisait pas un appel à l’action.
-- **Un classement « Logiciels / Outils / Expériences ».** « Expériences » était un jugement creux. La suite de bureau est définie par ce qu’atelier installe.
+- **Un classement « Logiciels / Outils / Expériences ».** « Expériences » était un jugement creux. Le catalogue d’Atelier définit la suite. La durée de l’essai apparaît une seule fois pour la suite. Les conditions propres aux autres logiciels restent sur leurs pages et dans `llms.txt`.
 
 ## Points ouverts
 

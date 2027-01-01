@@ -32,6 +32,7 @@
 
   <section aria-labelledby="suite-title">
     <h2 id="suite-title">{{ i18n.t("home.suite.title") }}</h2>
+    <p class="centered">{{ i18n.t("home.suite.trial") }}</p>
     <ul class="tiles">
       @for (project of suite(); track project.href) {
         <li>
