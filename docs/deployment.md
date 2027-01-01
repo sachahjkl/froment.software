@@ -165,7 +165,7 @@ Les autres dépôts utilisent `.github/workflows/pages.yml`. La liste des préfi
 ### Avant la bascule
 
 1. Vérifiez que `/api/health` répond sur la vitrine et en préproduction.
-2. Gardez les domaines personnalisés de GitHub Pages. Laissez `PAGES_PROJECTS` vide.
+2. Gardez les domaines personnalisés de GitHub Pages.
 3. Vérifiez les scripts de chaque produit. Ils partagent désormais l’origine de la vitrine.
 4. Déployez les autorisations CORS des services de licence. Conservez les anciennes origines.
 5. Pour chaque boutique active, vérifiez `OPTIONS /licence` avec `Origin: https://froment.software`.
@@ -193,21 +193,18 @@ Avant toute réouverture, vérifiez le service Tower, le format `TWR1` et la liv
 
 ### Anciens domaines
 
-**Attention :** si la vitrine lit encore les fichiers sur un ancien domaine, sa redirection crée une boucle.
-Prévoyez une fenêtre de bascule pour le retrait du domaine personnalisé et la propagation de GitHub Pages.
+**Attention :** sans l’exception pour `X-Froment-Pages: origin`, la redirection empêche la vitrine de lire les fichiers.
 
-1. Commencez par Tower. Préparez le certificat et la route HTTPS de l’ancien domaine vers la vitrine.
-2. Vérifiez le CNAME géré dans `nixconfig/hosts/homelab/routes.mod.nix` avant de modifier le DNS.
-3. Retirez le domaine personnalisé dans GitHub Pages. Pour Ivoire, retirez aussi le fichier `CNAME` de la branche publiée.
-4. Vérifiez que `https://sachahjkl.github.io/<dépôt>/` répond directement, sans redirection vers l’ancien domaine.
-5. Ajoutez le préfixe à `PAGES_PROJECTS` dans les tâches Nomad de préproduction et de production.
-   Séparez les préfixes par des virgules sans espaces. Pour Ivoire, utilisez `ivoire`.
-6. Vérifiez la nouvelle origine et les liens profonds. Activez ensuite la route en conservant l’en-tête `Host`.
-7. Vérifiez la réponse 308 et les paramètres. Conservez les alias `ocn` vers Tower et `desktop` vers Paravent.
-8. Si les contrôles passent, répétez ces étapes pour chaque domaine.
+1. Commencez par Tower. Activez le proxy Cloudflare sur son CNAME vers `sachahjkl.github.io`.
+2. Vérifiez le CNAME dans `nixconfig/hosts/homelab/routes.mod.nix`. Gardez les domaines personnalisés sur GitHub.
+3. Créez une règle de redirection Cloudflare pour les seuls domaines des produits.
+   Excluez les requêtes qui portent `X-Froment-Pages: origin`. Conservez le chemin et les paramètres.
+4. Vérifiez que `https://tower.froment.software/classic/?a=1` redirige vers `https://froment.software/tower/classic/?a=1`.
+5. Avec l’en-tête, vérifiez que le même domaine sert directement le fichier.
+6. Vérifiez le site public. Si les contrôles passent, étendez la règle aux autres domaines.
+7. Conservez les alias `ocn` vers Tower et `desktop` vers Paravent.
 
-En cas d’échec, désactivez la redirection. Restaurez le domaine GitHub Pages et son DNS.
-Après vérification du certificat et des fichiers, retirez le préfixe de `PAGES_PROJECTS`.
+En cas d’échec, désactivez la règle avant de restaurer la version précédente de la vitrine.
 Conservez les deux origines de licence pendant le retour arrière.
 
 ## Retour arrière

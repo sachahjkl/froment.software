@@ -19,7 +19,6 @@ export const makeMarketingServerLayer = (options: {
   readonly publicOrigin: string;
   readonly backofficeOrigin: string;
   readonly staticRoot: string;
-  readonly pagesProjects: string;
   readonly runtimeConfig: PublicRuntimeConfigValue;
 }) =>
   HttpRouter.serve(HttpStaticServer.layer({ root: options.staticRoot, index: 'index.html' }), {
@@ -93,7 +92,6 @@ export const MarketingServerLive = Layer.unwrap(
       port,
       publicOrigin: publicUrl.origin,
       backofficeOrigin: runtime.marketing.backofficeOrigin,
-      pagesProjects: runtime.marketing.pagesProjects,
       staticRoot,
       runtimeConfig: { ...runtime.application, commit: deployment.metadata.commit },
     });
