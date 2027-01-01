@@ -182,6 +182,10 @@ Les cinq premières configurations hors Ivoire et Wren sont dans `trame/licence-
 Wren utilise `licence/worker/wrangler.jsonc`. Le générateur `ivoire/tools/shop` produit la configuration d’Ivoire.
 
 1. Vérifiez l’approbation de `froment.software` dans Paddle.
+   Tant que l’approbation manque, gardez `PADDLE_DOMAIN_APPROVED` à `false` (valeur par défaut).
+   Excluez `/pricing`, `/pricing/` et `/pricing/index.html` des redirections des sept boutiques actives.
+   Pour Ivoire, excluez aussi les trois formes de `/checkout/`.
+   Après approbation, déployez `PADDLE_DOMAIN_APPROVED=true` avant de supprimer ces exceptions.
 2. Vérifiez les adresses de vente, des conditions, des remboursements et de la confidentialité pour chaque produit.
 3. Testez `/<produit>/pricing/` et `/<produit>/thanks/?txn=…` avec une transaction de test.
 4. Vérifiez la reprise sur `/ivoire/checkout/?_ptxn=…`. Elle doit conserver la transaction.

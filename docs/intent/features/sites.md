@@ -17,6 +17,10 @@ Les scripts des produits partagent désormais l’origine de la vitrine. Seuls l
 
 ## Reprise d’un paiement
 
+Paddle approuve chaque domaine séparément. Tant que la vitrine attend cette approbation, elle renvoie les achats
+vers les boutiques existantes. Cloudflare doit laisser passer ces chemins pour éviter une boucle.
+Une redirection temporaire sans cache permet de déplacer les achats après approbation.
+
 Paddle associe un seul lien par défaut au compte. Les anciennes commandes pointent vers la page des prix de Wren.
 Avec `_ptxn`, la vitrine ouvre la commande existante sur `/checkout/`. Sans ce paramètre, la page des prix garde son rôle.
 La page commune laisse Paddle identifier le tarif. Elle refuse les tarifs inconnus et les commandes de plusieurs produits.
