@@ -16,8 +16,6 @@ L’application utilise trois environnements :
 
 `APP_ENV` identifie l’environnement.
 
-`SITE_PHASE` contrôle le message public `construction` ou `live`.
-
 Ces deux valeurs restent indépendantes.
 
 Staging et production utilisent `NODE_ENV=production`.
@@ -101,7 +99,7 @@ Il ne lance aucun worker métier et ne monte aucun volume.
 Les anciennes URL `/backoffice/*` et `/quote/*` redirigent vers `backoffice.froment.software`.
 La vitrine ne sert pas les anciennes routes API métier.
 
-`/runtime-config.js` contient uniquement `APP_ENV`, `SITE_PHASE`, `GITHUB_REPOSITORY_URL` et le commit déployé.
+`/runtime-config.js` contient uniquement `APP_ENV`, `GITHUB_REPOSITORY_URL` et le commit déployé.
 Gardez les secrets métier dans le job `backoffice` défini dans `backoffice/`.
 
 ## Backoffice réel
@@ -153,9 +151,6 @@ Après le déploiement, vérifiez les points suivants :
 2. Vérifiez que `/api/health` retourne HTTP 200.
 3. Vérifiez les redirections `/backoffice/login` et `/quote`.
 4. Vérifiez que l’ancienne API métier est inaccessible.
-5. Vérifiez le libellé lié à `SITE_PHASE`.
-
-`SITE_PHASE=live` affiche la vitrine publique.
 
 ## Sites produits
 

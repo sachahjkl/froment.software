@@ -4,14 +4,16 @@ L’accueil parle la même langue que les sites des logiciels (atelier, papier) 
 
 ## Structure
 
-1. **En-tête** : logo, nom, slogan et présentation des logiciels de bureau.
+1. **En-tête** : logo, nom et slogan.
 2. **Actions** : le premier bouton ouvre la page de téléchargement d’atelier. Le second permet de contacter l’éditeur.
 3. **Capture d’atelier** : la suite entière en une image.
 4. **Suite de bureau** : ce qu’atelier installe. Le classement est un fait, pas un jugement.
 5. **Quoi de neuf** : les trois dernières versions, lues dans `CHANGELOG.md` (`app/releases.ts`, partagé avec la page des versions).
-6. **Autres projets** : les logiciels disponibles séparément et les projets publics.
 
 ## Décisions
+
+- **Périmètre.** L’accueil montre la suite de bureau et les dernières versions. Les autres logiciels conservent leurs pages et leurs plans de site.
+- **Publication.** Le site est ouvert. Seul l’environnement de déploiement détermine si le pied de page indique la révision.
 
 - **Un catalogue de logiciels.** Les achats Paddle concernent uniquement des licences de logiciels publiés. Les anciennes offres sont retirées. Leurs URL renvoient le statut 410, sans redirection vers le site personnel. Les devis privés conservent leur destination dans le backoffice.
 - **Identité de l’éditeur.** Les mentions légales et les métadonnées conservent le nom du fondateur. Le site décrit l’organisation qui publie les logiciels.
@@ -31,4 +33,3 @@ L’accueil parle la même langue que les sites des logiciels (atelier, papier) 
 ## Points ouverts
 
 - La capture d’atelier montre la version 0.5.1. Il faudra la remplacer par une capture à jour.
-- Wren est vendu sous licence mais n’a qu’une ligne dans « Autres projets ». Une capture récente lui rendrait une place à part.

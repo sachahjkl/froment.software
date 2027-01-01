@@ -27,21 +27,12 @@ import { CopyNotice } from './shared/copy-notice/copy-notice';
 import { SiteFooter } from './shared/site-footer/site-footer';
 import { SiteHeader } from './shared/site-header/site-header';
 import { Button } from './shared/button/button';
-import { EnvironmentStatus } from './shared/environment-status/environment-status';
 import { NavigationProgress } from './shared/navigation-progress/navigation-progress';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    Button,
-    CopyNotice,
-    EnvironmentStatus,
-    NavigationProgress,
-    RouterOutlet,
-    SiteFooter,
-    SiteHeader,
-  ],
+  imports: [Button, CopyNotice, NavigationProgress, RouterOutlet, SiteFooter, SiteHeader],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss',

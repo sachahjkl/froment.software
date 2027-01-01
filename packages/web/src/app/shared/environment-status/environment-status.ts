@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { AppEnvironmentValue } from '@froment/contracts';
 
@@ -31,8 +31,6 @@ const environmentStatus = (
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EnvironmentStatus {
-  readonly publicPage = input.required<boolean>();
-  readonly placement = input.required<'footer' | 'sidebar' | 'page' | 'hidden'>();
   protected readonly i18n = inject(I18nService);
   private readonly runtime = inject(RuntimeConfiguration);
   protected readonly environment = this.runtime.value?.appEnvironment;

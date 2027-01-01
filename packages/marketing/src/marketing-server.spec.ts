@@ -35,7 +35,6 @@ beforeAll(async () => {
       }),
       PORT: String(port),
       PUBLIC_ORIGIN: baseUrl,
-      SITE_PHASE: 'live',
       STATIC_ROOT: staticRoot,
     },
   });
