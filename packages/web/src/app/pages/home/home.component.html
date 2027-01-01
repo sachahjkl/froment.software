@@ -8,44 +8,18 @@
     <p class="tagline">{{ i18n.t("home.hero.title") }}</p>
     <p class="hero-lead">{{ i18n.t("home.hero.lead") }}</p>
     <div class="hero-actions">
-      <a class="big-button primary" [href]="contactHref">
+      <a class="big-button primary" [href]="suite()[0].href">
+        <app-icon name="download" />
+        <span class="big-button-label">{{ i18n.t("home.hero.download") }}</span>
+        <span class="big-button-detail">{{ i18n.t("home.suite.title") }}</span>
+      </a>
+      <a class="big-button" [href]="contactHref">
         <app-icon name="mail" />
         <span class="big-button-label">{{ i18n.t("home.engage.mail") }}</span>
         <span class="big-button-detail">{{ contactAddress }}</span>
       </a>
-      <a class="big-button" [href]="bookingHref" target="_blank" rel="noopener noreferrer">
-        <app-icon name="calendar" />
-        <span class="big-button-label">{{ i18n.t("home.hero.book") }}</span>
-        <span class="big-button-detail">{{ bookingAddress }}</span>
-      </a>
     </div>
   </header>
-
-  <section aria-labelledby="offers-title">
-    <h2 id="offers-title">{{ i18n.t("home.offers.title") }}</h2>
-    <ul class="cards three">
-      @for (offer of offers(); track offer.title) {
-        <li>
-          <a class="card feature" [routerLink]="offer.href">
-            <strong>{{ offer.title }}</strong>
-            <span>{{ offer.description }}</span>
-          </a>
-        </li>
-      }
-      <li>
-        <a
-          class="card feature"
-          [href]="howUrl()"
-          target="_blank"
-          rel="noopener noreferrer"
-          [attr.aria-label]="i18n.t('home.how.cta')"
-        >
-          <strong>{{ i18n.t("home.how.title") }}</strong>
-          <span>{{ i18n.t("home.how.desc") }}</span>
-        </a>
-      </li>
-    </ul>
-  </section>
 
   <a
     class="shot showcase"

@@ -31,13 +31,6 @@ export class ToolsComponent {
       cta: this.i18n.t('home.timeline.albumator.cta'),
     },
     {
-      title: 'sacha.house',
-      description: this.i18n.t('home.timeline.sacha.desc'),
-      status: this.i18n.t('products.status.public'),
-      href: 'https://sacha.house',
-      cta: this.i18n.t('home.timeline.sacha.cta'),
-    },
-    {
       title: 'clockin.sacha.house',
       description: this.i18n.t('home.timeline.clockin.desc'),
       status: this.i18n.t('products.status.prototype'),

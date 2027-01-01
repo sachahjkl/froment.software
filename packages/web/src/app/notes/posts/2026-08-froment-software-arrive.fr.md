@@ -1,25 +1,17 @@
-Froment Software est un petit éditeur de logiciels. Il vend des licences : celles de ses propres logiciels, et celles des logiciels qu’il crée ou rénove pour ses clients.
+Froment Software a lancé son activité avec [Wren](https://froment.software/wren/), un navigateur web, et [OpenCode Native](https://froment.software/tower/), le client de bureau devenu Tower.
 
 <!-- notes-toc -->
 
-## Pourquoi maintenant ?
+## Les logiciels
 
-Beaucoup de logiciels métier restent utiles, mais deviennent lents et difficiles à utiliser. Les dépendances vieillissent, les temps de réponse augmentent et une tâche simple demande trop d’étapes. Une nouvelle version plus rapide et plus simple corrige ces problèmes. Des mesures avant et après le montrent.
+Wren possède son propre moteur de navigation. Son [journal des modifications](https://froment.software/wren/changelog/) présente les évolutions du navigateur et les mesures de performance.
 
-## Ce que Froment Software vend
+Tower permet de travailler avec des agents de programmation depuis une application de bureau. Son code source est publié sous licence MIT.
 
-- **Licences de ses logiciels.** [Wren](https://wren.froment.software) est un navigateur web écrit en Odin, avec son propre moteur. Sa licence est vendue en paiement unique. [opencode native](https://ocn.froment.software) est un client de bureau natif pour le serveur opencode, publié sous licence MIT.
-- **Création de logiciels.** Un logiciel de bureau, une application web ou un outil interne est écrit pour un client. Il est livré avec son code source, ses tests, sa documentation et une licence qui définit les droits d’utilisation du client.
-- **Rénovation de logiciels métier.** Un logiciel métier existant est réécrit en une nouvelle version plus rapide et plus simple à utiliser. La livraison comprend la migration des données existantes et une licence.
+## Les licences
 
-## Du code public et des résultats mesurés
+La [licence personnelle de Wren](https://froment.software/wren/pricing/) se paie une seule fois. La page du logiciel indique le prix, les conditions d’utilisation et les modalités de remboursement.
 
-Le code source de Wren et d’opencode native est public. Les performances de Wren sont mesurées et publiées dans son journal des modifications.
+## Mise à jour du 1er janvier 2027
 
-Pour une rénovation, le temps de réponse, le temps de démarrage et le temps nécessaire à un utilisateur pour réaliser une tâche sont mesurés avant et après.
-
-## En savoir plus
-
-- [Création de logiciels](/fr/services/creation)
-- [Rénovation de logiciels métier](/fr/services/renovation)
-- [contact@froment.software](mailto:contact@froment.software)
+L’annonce initiale présentait aussi des prestations sur commande. Elles figurent désormais sur [le site de Sacha Froment](https://sacha.house/#services). Les paiements Paddle concernent uniquement les licences des logiciels du catalogue.

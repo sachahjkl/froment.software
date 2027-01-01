@@ -28,6 +28,14 @@ export const makeMarketingServerLayer = (options: {
         const request = yield* HttpServerRequest.HttpServerRequest;
         if (request.method !== 'GET' && request.method !== 'HEAD') return yield* application;
         const url = new URL(request.url, options.publicOrigin);
+        if (/^\/(?:fr|en)\/services\/(?:creation|renovation)\/?$/.test(url.pathname)) {
+          return HttpServerResponse.redirect(`https://sacha.house/${url.search}#services`, {
+            status: 301,
+          });
+        }
+        if (/^\/(?:fr|en)\/who\/?$/.test(url.pathname)) {
+          return HttpServerResponse.redirect(`https://sacha.house/${url.search}`, { status: 301 });
+        }
         const product = productResponse(url, request.headers, request.method, options);
         if (product) return yield* product;
         if (request.method !== 'GET') return yield* application;

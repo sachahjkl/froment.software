@@ -7,7 +7,6 @@ import { LocalizedDatePipe } from '@shared/localized-date/localized-date-pipe';
 import { NewLabel } from '@shared/new-label/new-label';
 
 const contactAddress = 'contact@froment.software';
-const bookingAddress = 'cal.com/sachahjkl';
 
 const newsVersions = 3;
 const newsLeads = 3;
@@ -34,12 +33,6 @@ type Project = {
   image: string;
 };
 
-type Offer = {
-  title: string;
-  description: string;
-  href: string;
-};
-
 @Component({
   selector: 'app-home',
   imports: [Icon, LocalizedDatePipe, NewLabel, RouterLink],
@@ -52,8 +45,6 @@ export class HomeComponent {
   protected readonly news = news;
   protected readonly contactAddress = contactAddress;
   protected readonly contactHref = `mailto:${contactAddress}`;
-  protected readonly bookingAddress = bookingAddress;
-  protected readonly bookingHref = `https://${bookingAddress}`;
 
   protected moreLabel(count: number): string {
     return this.i18n.tf('home.news.more', { count });
@@ -134,6 +125,20 @@ export class HomeComponent {
   ]);
 
   protected readonly others = computed<readonly Project[]>(() => [
+    {
+      name: 'Ivoire',
+      description: this.i18n.t('home.projects.ivoire.desc'),
+      cta: this.i18n.t('home.projects.ivoire.cta'),
+      href: 'https://froment.software/ivoire/',
+      image: '/projects/ivoire.png',
+    },
+    {
+      name: 'agora',
+      description: this.i18n.t('home.projects.agora.desc'),
+      cta: this.i18n.t('home.projects.agora.cta'),
+      href: 'https://froment.software/agora/',
+      image: '/projects/agora.png',
+    },
     {
       name: 'Wren',
       description: this.i18n.t('home.projects.wren.desc'),
@@ -219,23 +224,4 @@ export class HomeComponent {
       image: '/projects/albumator.png',
     },
   ]);
-
-  protected readonly offers = computed<readonly Offer[]>(() => [
-    {
-      title: this.i18n.t('home.offers.creation.title'),
-      description: this.i18n.t('home.offers.creation.desc'),
-      href: this.i18n.localizedPath('/services/creation'),
-    },
-    {
-      title: this.i18n.t('home.offers.renovation.title'),
-      description: this.i18n.t('home.offers.renovation.desc'),
-      href: this.i18n.localizedPath('/services/renovation'),
-    },
-  ]);
-
-  protected readonly howUrl = computed(() =>
-    this.i18n.language() === 'fr'
-      ? 'https://how.froment.software/fr/'
-      : 'https://how.froment.software/',
-  );
 }

@@ -11,26 +11,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en" />
   </url>
   <url>
-    <loc>https://froment.software/fr/services/creation</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/services/creation" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/services/creation" />
-  </url>
-  <url>
-    <loc>https://froment.software/en/services/creation</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/services/creation" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/services/creation" />
-  </url>
-  <url>
-    <loc>https://froment.software/fr/services/renovation</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/services/renovation" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/services/renovation" />
-  </url>
-  <url>
-    <loc>https://froment.software/en/services/renovation</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/services/renovation" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/services/renovation" />
-  </url>
-  <url>
     <loc>https://froment.software/fr/tools</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/tools" />
     <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/tools" />
@@ -39,16 +19,6 @@
     <loc>https://froment.software/en/tools</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/tools" />
     <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/tools" />
-  </url>
-  <url>
-    <loc>https://froment.software/fr/who</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/who" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/who" />
-  </url>
-  <url>
-    <loc>https://froment.software/en/who</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://froment.software/fr/who" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://froment.software/en/who" />
   </url>
   <url>
     <loc>https://froment.software/fr/notes</loc>

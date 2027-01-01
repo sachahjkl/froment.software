@@ -56,10 +56,6 @@ export const notes = [
     updated: '2026-08-12',
     titleKey: 'notes.launch.title',
     descriptionKey: 'notes.launch.description',
-    topicKeys: [
-      'notes.launch.topic.development',
-      'notes.launch.topic.licensing',
-      'notes.launch.topic.renovation',
-    ],
+    topicKeys: ['notes.launch.topic.development', 'notes.launch.topic.licensing'],
   },
 ] as const satisfies readonly NoteMetadata[];
