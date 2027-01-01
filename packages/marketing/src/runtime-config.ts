@@ -12,6 +12,7 @@ export const runtimeConfig = Config.all({
     ),
   }),
   marketing: Config.all({
+    paddleDomainApproved: Config.Boolean('PADDLE_DOMAIN_APPROVED').pipe(Config.withDefault(false)),
     backofficeOrigin: Config.schema(Schema.URL, 'BACKOFFICE_ORIGIN').pipe(
       Config.withDefault(new URL('https://backoffice.froment.software')),
       Config.map((url) => url.origin),
@@ -28,7 +29,10 @@ export const RuntimeConfiguration = Context.Reference<Config.Success<typeof runt
         sitePhase: 'live',
         githubRepositoryUrl: 'https://github.com/sachahjkl/froment.software',
       },
-      marketing: { backofficeOrigin: 'https://backoffice.froment.software' },
+      marketing: {
+        backofficeOrigin: 'https://backoffice.froment.software',
+        paddleDomainApproved: false,
+      },
     }),
   },
 );

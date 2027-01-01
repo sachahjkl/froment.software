@@ -41,8 +41,11 @@ function publicLinks(text: string, product: string) {
     );
 }
 
+const shops = new Set(['classeur', 'cliche', 'feuille', 'inspecteur', 'ivoire', 'papier', 'wren']);
+
 interface Options {
   readonly publicOrigin: string;
+  readonly paddleDomainApproved: boolean;
 }
 
 export function productResponse(
@@ -67,12 +70,17 @@ export function productResponse(
     return Effect.succeed(Response.redirect(prefix + url.search, { status: 308 }));
   }
   const path = url.pathname.slice(prefix.length);
+  const pricing = /^pricing(?:\/(?:index\.html)?)?$/.test(path);
+  const ivoireCheckout = product === 'ivoire' && /^checkout(?:\/(?:index\.html)?)?$/.test(path);
+  if (!options.paddleDomainApproved && ((shops.has(product) && pricing) || ivoireCheckout)) {
+    return Effect.succeed(
+      Response.redirect(`https://${product}.froment.software/${path}${url.search}`, {
+        headers: { 'cache-control': 'no-store' },
+      }),
+    );
+  }
   // Paddle used the Wren pricing page for orders from every product.
-  if (
-    product === 'wren' &&
-    /^pricing(?:\/(?:index\.html)?)?$/.test(path) &&
-    url.searchParams.has('_ptxn')
-  ) {
+  if (product === 'wren' && pricing && url.searchParams.has('_ptxn')) {
     return Effect.succeed(
       Response.redirect('/checkout/' + url.search, {
         headers: { 'cache-control': 'no-store' },

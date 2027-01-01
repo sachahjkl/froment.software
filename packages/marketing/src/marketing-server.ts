@@ -17,6 +17,7 @@ import { RuntimeConfiguration, RuntimeConfigurationLive } from './runtime-config
 export const makeMarketingServerLayer = (options: {
   readonly port: number;
   readonly publicOrigin: string;
+  readonly paddleDomainApproved: boolean;
   readonly backofficeOrigin: string;
   readonly staticRoot: string;
   readonly runtimeConfig: PublicRuntimeConfigValue;
@@ -91,6 +92,7 @@ export const MarketingServerLive = Layer.unwrap(
     return makeMarketingServerLayer({
       port,
       publicOrigin: publicUrl.origin,
+      paddleDomainApproved: runtime.marketing.paddleDomainApproved,
       backofficeOrigin: runtime.marketing.backofficeOrigin,
       staticRoot,
       runtimeConfig: { ...runtime.application, commit: deployment.metadata.commit },

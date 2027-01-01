@@ -5,9 +5,10 @@ import { productResponse } from './products.js';
 
 const publicOrigin = 'https://froment.software';
 
-async function get(path: string, host = 'froment.software') {
+async function get(path: string, host = 'froment.software', paddleDomainApproved = true) {
   const result = productResponse(new URL(path, publicOrigin), { host }, 'GET', {
     publicOrigin,
+    paddleDomainApproved,
   });
   if (!result) throw new Error(`Unknown product: ${path}`);
   return HttpServerResponse.toWeb(await Effect.runPromise(result));
@@ -23,6 +24,19 @@ it('preserves the path and query for old hosts and missing slashes', async () =>
   expect(old.headers.get('location')).toBe(`${publicOrigin}/tower/classic/changelog/?a=%2B&b=2`);
   const root = await get('/tower?lang=en');
   expect(root.headers.get('location')).toBe('/tower/?lang=en');
+});
+
+it('keeps purchases on existing shops while Paddle reviews the domain', async () => {
+  for (const [product, path] of [
+    ['wren', 'pricing/'],
+    ['ivoire', 'checkout/'],
+    ['papier', 'pricing/index.html'],
+  ]) {
+    const order = await get(`/${product}/${path}?a=%2B`, 'froment.software', false);
+    expect(order.status).toBe(302);
+    expect(order.headers.get('location')).toBe(`https://${product}.froment.software/${path}?a=%2B`);
+    expect(order.headers.get('cache-control')).toBe('no-store');
+  }
 });
 
 it('resumes orders from the former shared Paddle link', async () => {
@@ -66,7 +80,10 @@ it('keeps redirects within the selected site and rejects a Pages redirect loop',
 it('leaves other paths to the marketing server', () => {
   for (const path of ['/en', '/fr', '/tower-extra/', '/api/version', '/example/']) {
     expect(
-      productResponse(new URL(path, publicOrigin), {}, 'GET', { publicOrigin }),
+      productResponse(new URL(path, publicOrigin), {}, 'GET', {
+        publicOrigin,
+        paddleDomainApproved: false,
+      }),
     ).toBeUndefined();
   }
 });
