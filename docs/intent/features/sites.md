@@ -26,3 +26,4 @@ Avec `_ptxn`, la vitrine ouvre la commande existante sur `/checkout/`. Sans ce p
 La page commune laisse Paddle identifier le tarif. Elle refuse les tarifs inconnus et les commandes de plusieurs produits.
 Elle ouvre la page de licence du produit uniquement si Paddle confirme la même transaction.
 Chaque service de licence vérifie le paiement de son côté. La page commune ne crée ni commande ni licence.
+Le tarif de Tower ouvre une licence `TWR1`. L’ancien tarif OpenCode Native reste exclu : il produit une licence `OCN1`.
