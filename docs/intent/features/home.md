@@ -13,7 +13,7 @@ L’accueil parle la même langue que les sites des logiciels (atelier, papier) 
 
 ## Décisions
 
-- **Un catalogue de logiciels.** Les achats Paddle concernent uniquement des licences de logiciels publiés. Le site personnel présente le parcours de Sacha et ses prestations sur commande. Les anciens liens publics y conduisent. Les devis privés conservent leur destination dans le backoffice.
+- **Un catalogue de logiciels.** Les achats Paddle concernent uniquement des licences de logiciels publiés. Les anciennes offres sont retirées. Leurs URL renvoient le statut 410, sans redirection vers le site personnel. Les devis privés conservent leur destination dans le backoffice.
 - **Identité de l’éditeur.** Les mentions légales et les métadonnées conservent le nom du fondateur. Le site décrit l’organisation qui publie les logiciels.
 - **Une seule police, celle du site.** L’accueil reprend la mise en page des sites des logiciels, pas leurs polices. Le mélange d’une police système pour le texte et d’une monospace pour les titres a été essayé puis refusé : deux polices sur une page, c’était une de trop.
 - **Fira Sans, servie par le site.** Le site déclarait Trebuchet MS, absente de Linux et non servable sans licence : chaque système la remplaçait par autre chose (Liberation Sans, un clone d’Arial, sous Linux). Fira Sans est la police libre la plus proche de Trebuchet. Chaque graisse CSS prend la coupe Fira un cran plus légère (400 Book, 600 Medium, 700 SemiBold), et le titre de l’accueil est en Medium : les coupes normales étaient trop grasses. Les schémas Mermaid et l’image de partage utilisent la même police.

@@ -14,4 +14,4 @@ The [personal license for Wren](https://froment.software/wren/pricing/) costs a 
 
 ## Update, January 1, 2027
 
-The original announcement also described custom development services. They are now listed on [Sacha Froment’s website](https://sacha.house/#services). Paddle payments cover only licenses for software in the catalog.
+Paddle processes payments for software licenses in the [catalog](https://froment.software/en).

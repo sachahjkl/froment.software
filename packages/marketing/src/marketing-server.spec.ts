@@ -117,12 +117,15 @@ it('serves only the marketing site and redirects legacy business pages', async (
   expect(await runtime.text()).toContain('"appEnvironment":"production"');
 });
 
-it('redirects former service and profile links to the personal site', async () => {
+it('retires the service pages without forwarding visitors to the personal site', async () => {
   for (const path of ['/en/services/creation', '/fr/services/renovation/']) {
     const response = await fetch(`${baseUrl}${path}?ref=a%2Bb`, { redirect: 'manual' });
-    expect(response.status).toBe(301);
-    expect(response.headers.get('location')).toBe('https://sacha.house/?ref=a%2Bb#services');
+    expect(response.status).toBe(410);
+    expect(response.headers.has('location')).toBe(false);
   }
+});
+
+it('redirects the former profile to the personal site', async () => {
   const profile = await fetch(`${baseUrl}/fr/who`, { method: 'HEAD', redirect: 'manual' });
   expect(profile.headers.get('location')).toBe('https://sacha.house/');
 });

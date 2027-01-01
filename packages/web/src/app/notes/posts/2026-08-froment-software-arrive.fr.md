@@ -14,4 +14,4 @@ La [licence personnelle de Wren](https://froment.software/wren/pricing/) se paie
 
 ## Mise à jour du 1er janvier 2027
 
-L’annonce initiale présentait aussi des prestations sur commande. Elles figurent désormais sur [le site de Sacha Froment](https://sacha.house/#services). Les paiements Paddle concernent uniquement les licences des logiciels du catalogue.
+Paddle traite les paiements des licences des logiciels du [catalogue](https://froment.software/fr).
