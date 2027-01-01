@@ -5,10 +5,9 @@ import { productResponse } from './products.js';
 
 const publicOrigin = 'https://froment.software';
 
-async function get(path: string, host = 'froment.software', pagesProjects = '') {
+async function get(path: string, host = 'froment.software') {
   const result = productResponse(new URL(path, publicOrigin), { host }, 'GET', {
     publicOrigin,
-    pagesProjects,
   });
   if (!result) throw new Error(`Unknown product: ${path}`);
   return HttpServerResponse.toWeb(await Effect.runPromise(result));
@@ -35,10 +34,10 @@ it('keeps the transaction in the browser and rewrites public addresses', async (
       ),
   );
   vi.stubGlobal('fetch', source);
-  const page = await get('/tower/thanks/?txn=example', 'froment.software', 'tower');
+  const page = await get('/tower/thanks/?txn=example');
   expect(source).toHaveBeenCalledWith(
-    'https://sachahjkl.github.io/tower/thanks/',
-    expect.objectContaining({ redirect: 'manual' }),
+    'https://tower.froment.software/thanks/',
+    expect.objectContaining({ redirect: 'manual', headers: { 'x-froment-pages': 'origin' } }),
   );
   expect(await page.text()).toBe(
     '<link rel="canonical" href="https://froment.software/tower/thanks/"><img src="/tower/logo.png">',
@@ -51,14 +50,17 @@ it('keeps redirects within the selected site and rejects a Pages redirect loop',
   );
   const page = await get('/tower/classic?x=1');
   expect(page.headers.get('location')).toBe('/tower/classic/?x=1');
-  const loop = await get('/tower/classic', 'froment.software', 'tower');
+  vi.stubGlobal('fetch', async () =>
+    Response.redirect('https://froment.software/tower/classic/', 301),
+  );
+  const loop = await get('/tower/classic');
   expect(loop.status).toBe(502);
 });
 
 it('leaves other paths to the marketing server', () => {
   for (const path of ['/en', '/fr', '/tower-extra/', '/api/version', '/example/']) {
     expect(
-      productResponse(new URL(path, publicOrigin), {}, 'GET', { publicOrigin, pagesProjects: '' }),
+      productResponse(new URL(path, publicOrigin), {}, 'GET', { publicOrigin }),
     ).toBeUndefined();
   }
 });

@@ -12,7 +12,6 @@ export const runtimeConfig = Config.all({
     ),
   }),
   marketing: Config.all({
-    pagesProjects: Config.String('PAGES_PROJECTS').pipe(Config.withDefault('')),
     backofficeOrigin: Config.schema(Schema.URL, 'BACKOFFICE_ORIGIN').pipe(
       Config.withDefault(new URL('https://backoffice.froment.software')),
       Config.map((url) => url.origin),
@@ -29,7 +28,7 @@ export const RuntimeConfiguration = Context.Reference<Config.Success<typeof runt
         sitePhase: 'live',
         githubRepositoryUrl: 'https://github.com/sachahjkl/froment.software',
       },
-      marketing: { backofficeOrigin: 'https://backoffice.froment.software', pagesProjects: '' },
+      marketing: { backofficeOrigin: 'https://backoffice.froment.software' },
     }),
   },
 );

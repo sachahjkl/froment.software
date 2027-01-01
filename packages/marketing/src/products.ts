@@ -43,7 +43,6 @@ function publicLinks(text: string, product: string) {
 
 interface Options {
   readonly publicOrigin: string;
-  readonly pagesProjects: string;
 }
 
 export function productResponse(
@@ -80,19 +79,18 @@ export function productResponse(
       ),
     );
   }
-  const repository = product === 'ivoire' ? 'ivoire.froment.software' : product;
-  const base = options.pagesProjects.split(',').includes(product)
-    ? `https://sachahjkl.github.io/${repository}/`
-    : `https://${product}.froment.software/`;
+  const base = `https://${product}.froment.software/`;
   const source = base + path;
   return Effect.tryPromise({
     try: async (signal) => {
       const range = /\.(mp3|mp4|ogg|webm|wav)$/i.test(path) && headers['range'];
+      // Cloudflare redirects visitors to the public path. Only the server requests the original file.
+      const requestHeaders = { 'x-froment-pages': 'origin' };
       const upstream = await fetch(source, {
         method,
         redirect: 'manual',
         signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
-        headers: range ? { range } : {},
+        headers: range ? { ...requestHeaders, range } : requestHeaders,
       });
       const status = upstream.status;
       if (status >= 300 && status < 400) {

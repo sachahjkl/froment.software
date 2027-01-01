@@ -4,10 +4,10 @@ Chaque dépôt publie ses fichiers sur GitHub Pages à son rythme. La vitrine r�
 Elle conserve le chemin interne, y compris les langues, les pages classiques et les fichiers de téléchargement.
 Une copie dans la compilation de la vitrine imposerait de la republier à chaque changement de produit.
 
-Avant la bascule, le serveur lit le site sur son ancien domaine. Après le retrait du domaine personnalisé,
-`PAGES_PROJECTS` liste les produits qui utilisent directement les chemins de `sachahjkl.github.io`, séparés par des virgules.
-Cette distinction évite de suivre une redirection de GitHub vers la vitrine. Le serveur ne suit aucune redirection externe.
-Le routeur doit transmettre les anciens noms d’hôtes à la vitrine seulement après ce changement.
+Chaque site garde son domaine personnalisé sur GitHub Pages. Cloudflare redirige les visiteurs vers la vitrine.
+La vitrine demande les fichiers avec `X-Froment-Pages: origin`. Cloudflare transmet ces requêtes à GitHub.
+Cet en-tête évite une boucle de redirection. Il ne donne aucun droit : tous les fichiers sont publics.
+La vitrine refuse les redirections externes. Le retrait des domaines personnalisés imposerait une interruption pendant la reconfiguration de GitHub Pages.
 
 Les paramètres restent dans le navigateur, notamment au retour de paiement. GitHub reçoit uniquement le chemin du fichier.
 La vitrine adapte les adresses publiques dans les documents. Chaque site garde son sitemap sous son préfixe.
