@@ -5,13 +5,9 @@
 `RuntimeConfigurationLive` charge ces valeurs au démarrage.
 Les services utilisent la configuration injectée avec `yield* RuntimeConfiguration`.
 
-## Environnement et phase du site
+## Environnement
 
 `APP_ENV` accepte `development`, `staging` ou `production`.
-
-`SITE_PHASE` accepte `construction` ou `live`.
-
-La valeur de `SITE_PHASE` ne dépend pas de `APP_ENV`.
 
 `GITHUB_REPOSITORY_URL` contient l’URL HTTPS du dépôt GitHub.
 La valeur par défaut est `https://github.com/sachahjkl/froment.software`.

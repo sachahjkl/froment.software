@@ -38,4 +38,4 @@ L’image OCI démarre `froment-software-marketing` sur le port 3000. Elle conti
 
 La CI déploie d’abord en préproduction. Le workflow `deploy-production.yml` promeut ensuite le digest testé vers la production.
 
-Définissez `PUBLIC_ORIGIN` à l’origine HTTPS de l’environnement. `APP_ENV`, `SITE_PHASE`, `BACKOFFICE_ORIGIN` et `GITHUB_REPOSITORY_URL` configurent l’affichage public et les redirections.
+Définissez `PUBLIC_ORIGIN` à l’origine HTTPS de l’environnement. `APP_ENV`, `BACKOFFICE_ORIGIN` et `GITHUB_REPOSITORY_URL` configurent l’affichage public et les redirections.

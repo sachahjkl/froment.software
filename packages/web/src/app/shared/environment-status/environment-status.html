@@ -1,4 +1,4 @@
-@if (environmentStatus; as status) { @if (placement() !== 'hidden') {
+@if (environmentStatus; as status) {
 <span class="environment-ribbon" [class.staging]="environment === 'staging'">
   <a
     class="environment-name"
@@ -19,18 +19,4 @@
   </a>
   }
 </span>
-} } @else if (placement() === 'sidebar') {
-<a class="version-link" [routerLink]="i18n.localizedPath('/version')"
-  >{{ i18n.t('nav.version') }}</a
->
-} @if (publicPage()) {
-<aside class="construction-notice runtime-construction-only" aria-labelledby="construction-title">
-  <div class="construction-inner">
-    <span class="construction-icon" aria-hidden="true">🚧</span>
-    <div>
-      <h2 id="construction-title">{{ i18n.t("shell.construction.title") }}</h2>
-      <p>{{ i18n.t("shell.construction.description") }}</p>
-    </div>
-  </div>
-</aside>
 }

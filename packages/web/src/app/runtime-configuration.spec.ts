@@ -11,22 +11,19 @@ describe('RuntimeConfiguration', () => {
     globalThis.fromentRuntimeConfig = undefined;
     expect(TestBed.inject(RuntimeConfiguration).value).toEqual({
       appEnvironment: 'development',
-      sitePhase: 'live',
       commit: null,
       githubRepositoryUrl: null,
     });
   });
 
-  it('identifies the production construction phase', () => {
+  it('reads the production configuration', () => {
     globalThis.fromentRuntimeConfig = {
       appEnvironment: 'production',
-      sitePhase: 'construction',
       commit: '6c9757782e249d4db6ffb804349b7da620494565',
       githubRepositoryUrl: 'https://github.com/example/application',
     };
     const runtime = TestBed.inject(RuntimeConfiguration);
     expect(runtime.value).toEqual(globalThis.fromentRuntimeConfig);
-    expect(runtime.productionConstruction).toBe(true);
   });
 
   it.each([
@@ -36,7 +33,6 @@ describe('RuntimeConfiguration', () => {
   ])('links a commit to the configured repository %s', (githubRepositoryUrl) => {
     globalThis.fromentRuntimeConfig = {
       appEnvironment: 'staging',
-      sitePhase: 'live',
       commit: '6c9757782e249d4db6ffb804349b7da620494565',
       githubRepositoryUrl,
     };

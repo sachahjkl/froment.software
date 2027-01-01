@@ -64,7 +64,7 @@ export const makeMarketingServerLayer = (options: {
           });
         if (url.pathname === '/runtime-config.js')
           return HttpServerResponse.text(
-            `globalThis.fromentRuntimeConfig=${JSON.stringify(options.runtimeConfig)};document.documentElement.dataset.appEnvironment=globalThis.fromentRuntimeConfig.appEnvironment;document.documentElement.dataset.sitePhase=globalThis.fromentRuntimeConfig.sitePhase;`,
+            `globalThis.fromentRuntimeConfig=${JSON.stringify(options.runtimeConfig)};`,
             {
               contentType: 'text/javascript; charset=utf-8',
               headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' },

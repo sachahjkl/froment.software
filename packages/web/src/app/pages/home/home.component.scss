@@ -69,13 +69,6 @@ h1 {
   font-size: 1.3rem;
 }
 
-.hero-lead {
-  max-width: 34rem;
-  margin: 0.4rem 0 0;
-  color: var(--color-muted);
-  font-size: 1.05rem;
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -183,13 +176,6 @@ h2 {
   text-align: center;
 }
 
-.lead {
-  max-width: 40rem;
-  margin: 0.6rem auto 0;
-  color: var(--color-muted);
-  text-align: center;
-}
-
 .centered {
   margin-top: 1.5rem;
   text-align: center;
@@ -278,55 +264,12 @@ h2 {
   color: $brand-deep;
 }
 
-// Other projects: a dense list on two columns, lighter than the cards above.
-.others {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem 2rem;
-  margin-top: 1.5rem;
-}
-
-.other {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.55rem 0.5rem;
-  border-radius: 8px;
-}
-
-.other:hover {
-  background: color-mix(in oklab, var(--color-ink) 5%, transparent);
-}
-
-.other img {
-  flex: none;
-}
-
-.other-copy {
-  display: grid;
-  min-width: 0;
-  line-height: 1.35;
-}
-
-.other-copy strong {
-  font-size: 0.95rem;
-}
-
-.other-copy span {
-  overflow: hidden;
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 @media (max-width: 48rem) {
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .three,
-  .others {
+  .three {
     grid-template-columns: minmax(0, 1fr);
   }
 }

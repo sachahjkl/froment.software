@@ -6,8 +6,7 @@
   animation: new-label-float 3.2s ease-in-out infinite;
 }
 
-a,
-.label {
+a {
   position: relative;
   display: inline-block;
   overflow: hidden;
@@ -28,8 +27,7 @@ a,
     transform 160ms ease;
 }
 
-a::after,
-.label::after {
+a::after {
   position: absolute;
   inset: -50% auto -50% -60%;
   width: 36%;
@@ -39,8 +37,7 @@ a::after,
   animation: new-label-shine 3.8s ease-in-out infinite;
 }
 
-a span,
-.label {
+a span {
   position: relative;
   z-index: 1;
 }
@@ -77,8 +74,7 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   :host,
-  a::after,
-  .label::after {
+  a::after {
     animation: none;
   }
 }

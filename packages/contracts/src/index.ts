@@ -9,6 +9,4 @@ export {
   type AppEnvironment as AppEnvironmentValue,
   PublicRuntimeConfig,
   type PublicRuntimeConfig as PublicRuntimeConfigValue,
-  SitePhase,
-  type SitePhase as SitePhaseValue,
 } from './deployment/runtime-config.js';

@@ -2,11 +2,10 @@
   <header class="hero">
     <span class="hero-mark">
       <img class="hero-logo" src="/brand/icon-192.png" width="96" height="96" alt="" />
-      <span class="live"><app-new-label ngSkipHydration /></span>
+      <span class="live"><app-new-label /></span>
     </span>
     <h1>Froment Software</h1>
     <p class="tagline">{{ i18n.t("home.hero.title") }}</p>
-    <p class="hero-lead">{{ i18n.t("home.hero.lead") }}</p>
     <div class="hero-actions">
       <a class="big-button primary" [href]="suite()[0].href">
         <app-icon name="download" />
@@ -33,7 +32,6 @@
 
   <section aria-labelledby="suite-title">
     <h2 id="suite-title">{{ i18n.t("home.suite.title") }}</h2>
-    <p class="lead">{{ i18n.t("home.suite.lead") }}</p>
     <ul class="tiles">
       @for (project of suite(); track project.href) {
         <li>
@@ -86,28 +84,5 @@
         i18n.t("home.news.all")
       }}</a>
     </p>
-  </section>
-
-  <section aria-labelledby="others-title">
-    <h2 id="others-title">{{ i18n.t("home.others.title") }}</h2>
-    <ul class="others">
-      @for (project of others(); track project.href) {
-        <li>
-          <a
-            class="other"
-            [href]="project.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            [attr.aria-label]="project.cta"
-          >
-            <img [src]="project.image" width="28" height="28" alt="" loading="lazy" />
-            <span class="other-copy">
-              <strong>{{ project.name }}</strong>
-              <span>{{ project.description }}</span>
-            </span>
-          </a>
-        </li>
-      }
-    </ul>
   </section>
 </article>

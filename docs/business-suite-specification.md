@@ -281,8 +281,6 @@ Traiter ce bloc après tous les autres blocs fonctionnels.
 - Ajouter `X-Robots-Tag: noindex, nofollow` sur staging.
 - Utiliser `APP_ENV=development | staging | production`.
 - Utiliser `NODE_ENV=production` sur staging et production.
-- Garder `SITE_PHASE=construction | live` indépendant de `APP_ENV`.
-- Afficher `EN CONSTRUCTION!` en production avant le lancement.
 - Déployer depuis les runners GitHub à travers Tailscale.
 - Réserver le runner homelab à `nixconfig` et au cache Nix.
 - Promouvoir en production le digest exact validé sur staging.
