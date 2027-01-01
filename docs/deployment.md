@@ -193,8 +193,8 @@ Wren utilise `licence/worker/wrangler.jsonc`. Le générateur `ivoire/tools/shop
    Lors d’un changement de tarif, vérifiez la correspondance avec le produit dans `packages/web/public/checkout/index.html`.
 6. Conservez les webhooks `/paddle/webhook` des services de licence. Les chemins de la vitrine concernent le navigateur.
 
-Gardez les ventes de Tower suspendues. L’ancien service OpenCode Native utilise le même identifiant de tarif et un autre format de licence.
-Avant toute réouverture, vérifiez le service Tower, le format `TWR1` et la livraison du fichier `.towerlicence`.
+Tower utilise son propre tarif et le service `tower-licence`. Conservez le tarif OpenCode Native pour les anciennes commandes.
+Avant de publier le bouton d’achat, vérifiez l’approbation du domaine, le format `TWR1` et la livraison du fichier `.towerlicence`.
 
 ### Anciens domaines
 
