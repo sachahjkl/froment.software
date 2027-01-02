@@ -50,7 +50,15 @@ html:has(app-home dialog[open]) {
   overflow: hidden;
 }
 
-html:has(app-home, .document-page) {
+html:has(app-home) {
+  background: light-dark(var(--color-canvas), #101113);
+}
+
+html:has(app-home) body {
+  background-color: inherit;
+}
+
+html:has(.document-page) {
   background-color: var(--color-surface-raised);
   background-image: none;
 }
