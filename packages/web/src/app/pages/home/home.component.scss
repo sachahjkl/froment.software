@@ -116,14 +116,20 @@ search select {
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
-search button {
+.toggle {
+  display: none;
+}
+#catalogue-filters {
+  display: contents;
+}
+.results button {
   padding: 0.5rem;
   color: var(--color-link);
   background: none;
   border: 0;
   cursor: pointer;
 }
-search button:hover {
+.results button:hover {
   text-decoration: underline;
 }
 
@@ -259,7 +265,7 @@ h2 {
   width: 100%;
   aspect-ratio: 1.6;
   object-fit: contain;
-  object-position: top left;
+  object-position: top center;
   filter: drop-shadow(0 1rem 1.2rem light-dark(#0002, #0005));
 }
 
@@ -338,12 +344,32 @@ h2 {
 
 @media (max-width: 56rem) {
   search {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.5rem;
   }
-  .query,
-  .filter:last-of-type {
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-inline: 0.7rem;
+    background: light-dark(var(--color-surface-raised), var(--color-surface-sunken));
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: var(--text-sm);
+  }
+  .toggle[aria-expanded="true"] {
+    border-color: var(--color-accent);
+  }
+  #catalogue-filters {
+    display: none;
+  }
+  #catalogue-filters.open {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     grid-column: 1 / -1;
+    gap: 0.5rem;
   }
   search select {
     font-size: var(--text-sm);
