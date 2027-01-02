@@ -1,23 +1,9 @@
 import { Effect } from 'effect';
 import { HttpServerResponse as Response } from 'effect/http';
+import { catalogue, type Product } from '@froment/l10n';
+import { productPage } from './product-page.js';
 
-const products = new Set([
-  'ardoise',
-  'atelier',
-  'classeur',
-  'cliche',
-  'feuille',
-  'galerie',
-  'inspecteur',
-  'ivoire',
-  'papier',
-  'paravent',
-  'plume',
-  'socle',
-  'tower',
-  'trame',
-  'wren',
-]);
+const products = new Map<string, Product>(catalogue.map((entry) => [entry.id, entry]));
 const ivoirePages = ['', 'pricing/', 'terms/', 'privacy/', 'refunds/', 'imprint/'];
 const legacyDomain = /^([a-z]+)\.froment\.software(?::\d+)?$/i;
 const aliases = new Map([
@@ -40,7 +26,16 @@ function publicLinks(text: string, product: string) {
     );
 }
 
-const shops = new Set(['classeur', 'cliche', 'feuille', 'inspecteur', 'ivoire', 'papier', 'wren']);
+const shops = new Set([
+  'classeur',
+  'cliche',
+  'feuille',
+  'inspecteur',
+  'ivoire',
+  'papier',
+  'tower',
+  'wren',
+]);
 
 interface Options {
   readonly publicOrigin: string;
@@ -63,7 +58,8 @@ export function productResponse(
     );
   }
   const product = url.pathname.split('/')[1];
-  if (!products.has(product)) return undefined;
+  const entry = products.get(product);
+  if (!entry) return undefined;
   const prefix = `/${product}/`;
   if (url.pathname === `/${product}`) {
     return Effect.succeed(Response.redirect(prefix + url.search, { status: 308 }));
@@ -146,6 +142,9 @@ export function productResponse(
             // oxlint-disable-next-line anti-slop/no-natural-language-literals -- The canonical link contains only HTML metadata.
             `<link rel="canonical" href="https://froment.software/ivoire/${page}">\n</head>`,
           );
+        }
+        if (status === 200 && contentType.startsWith('text/html')) {
+          body = productPage(body, entry, page);
         }
         return Response.text(body, { status, contentType, headers: outgoing });
       }

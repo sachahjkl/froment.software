@@ -29,6 +29,7 @@ it('preserves the path and query for old hosts and missing slashes', async () =>
 it('keeps purchases on existing shops while Paddle reviews the domain', async () => {
   for (const [product, path] of [
     ['wren', 'pricing/'],
+    ['tower', 'pricing/'],
     ['ivoire', 'checkout/'],
     ['papier', 'pricing/index.html'],
   ]) {

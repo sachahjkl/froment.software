@@ -85,10 +85,10 @@ main {
   outline: none;
 }
 
-// The home page follows the product sites: a wider column for its screenshot and card grids.
-// The footer reads the same width.
+// The catalogue and footer share a wider column than articles.
 .app-shell:has(app-home) {
-  --page-column: 60rem;
+  --page-column: 75rem;
+  background: light-dark(var(--color-canvas), #101113);
 }
 
 .app-shell:has(app-home) main {

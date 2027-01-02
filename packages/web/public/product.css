@@ -1,0 +1,40 @@
+.fs-catalogue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  font: 600 0.96rem/1.2 var(--sans, system-ui, sans-serif);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.fs-catalogue img {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.fs-path {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.fs-path > .fs-catalogue::after {
+  content: "/";
+  font-weight: 400;
+  opacity: 0.45;
+  margin-left: 0.35rem;
+}
+
+@media (max-width: 62rem) {
+  .fs-catalogue span {
+    display: none;
+  }
+  .fs-path {
+    gap: 0.45rem;
+  }
+  .fs-path > .fs-catalogue::after {
+    margin-left: 0;
+  }
+}

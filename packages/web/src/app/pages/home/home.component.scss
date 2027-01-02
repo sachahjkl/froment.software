@@ -1,304 +1,380 @@
-// The language of the product sites (atelier, papier): a centred hero, a monospace title,
-// big buttons, a large screenshot, then grids of cards. The accent is the brand's green.
-$brand: #29c659;
-$brand-deep: #1f9a44;
-
 :host {
   display: block;
   color: var(--color-ink);
 }
 
-.home {
-  padding-block: 4.5rem 5rem;
+article {
+  padding-block: 0 4rem;
 }
 
+header,
+header a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+header {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+h1,
+h2,
+p,
 ul {
   margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+h1,
+h2 {
+  color: inherit;
+}
+
+h1 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+p {
+  margin-top: 0.3rem;
+  line-height: 1.35;
+  color: var(--color-muted);
 }
 
 a {
   color: inherit;
   text-decoration: none;
 }
+header a {
+  margin-left: auto;
+  gap: 0.5rem;
+}
 
 a:focus-visible {
-  outline: 2px solid $brand;
-  outline-offset: 3px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
-// Hero.
-.hero {
+search {
   display: grid;
-  justify-items: center;
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr) repeat(3, max-content);
+  gap: 0.25rem 0.75rem;
 }
 
-.hero-mark {
+search label {
   position: relative;
-}
-
-.hero-logo {
-  display: block;
-  border: 1px solid var(--color-brand-border);
-  box-shadow: 0 10px 30px -12px rgb(41 198 89 / 0.55);
-}
-
-// The label sticks to the logo's bottom right corner, out of the flow. The tilt sits on a
-// wrapper: the label's own transform is its floating animation.
-.live {
-  position: absolute;
-  bottom: -0.85rem;
-  left: calc(100% - 4rem);
-  transform: rotate(-4deg);
-  white-space: nowrap;
-}
-
-h1 {
-  margin-top: 1.5rem;
-  font-size: clamp(2.2rem, 7vw, 3.6rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.tagline {
-  margin: 0.75rem 0 0;
-  color: var(--color-ink-soft);
-  font-size: 1.3rem;
-}
-
-.hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+search input,
+search select {
+  min-width: 0;
+  width: 100%;
+  height: 2.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background: light-dark(var(--color-surface-raised), var(--color-surface-sunken));
+  color: var(--color-ink);
+  padding-inline: 0.85rem 2.1rem;
+}
+
+search input {
+  padding-inline: 2.65rem 0.85rem;
+}
+
+search input::placeholder {
+  color: var(--color-muted);
+}
+.query app-icon {
+  position: absolute;
+  left: 0.85rem;
+  pointer-events: none;
+}
+search select {
+  appearance: none;
+  cursor: pointer;
+}
+.filter::after {
+  content: "";
+  position: absolute;
+  right: 0.9rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+  pointer-events: none;
+}
+.results {
+  grid-column: 1 / -1;
+  display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-// Buttons drawn as on the product sites: a soft gradient, a light top edge, a dark outline.
-// Both hero buttons share one shape: an icon, a label, a detail line. Only the colour differs.
-.big-button {
-  display: inline-grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 0.75rem;
-  align-items: center;
-  min-width: 15rem;
-  padding: 0.7rem 1.4rem 0.7rem 1.1rem;
-  border: 1px solid rgb(0 0 0 / 0.2);
-  border-radius: 12px;
-  text-align: left;
-  background: linear-gradient(#fdfdfd, #ececef);
-  box-shadow:
-    inset 0 1px rgb(255 255 255 / 0.9),
-    0 1px 3px rgb(0 0 0 / 0.18);
-  color: #20203a;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-:host-context([data-theme="dark"]) .big-button:not(.primary) {
-  border-color: rgb(0 0 0 / 0.85);
-  background: linear-gradient(#333, #222);
-  box-shadow:
-    inset 0 1px rgb(255 255 255 / 0.14),
-    0 2px 4px rgb(0 0 0 / 0.6);
-  color: #ece8e1;
-}
-
-.big-button:hover {
-  filter: brightness(1.06);
-}
-
-.big-button app-icon {
-  --icon-color: currentColor;
-  --icon-size: 1.5rem;
-  grid-row: span 2;
-}
-
-.big-button.primary {
-  border-color: rgb(0 0 0 / 0.55);
-  background: linear-gradient(#2fb85c, #17803a);
-  box-shadow:
-    inset 0 1px rgb(255 255 255 / 0.3),
-    0 6px 22px rgb(41 198 89 / 0.28),
-    0 2px 4px rgb(0 0 0 / 0.35);
-  color: #fff;
-  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.3);
-}
-
-.big-button.small {
-  display: inline-block;
-  min-width: 0;
-  padding: 0.5rem 1.1rem;
-  border-radius: 8px;
-}
-
-.big-button-detail {
-  font-size: 0.8rem;
-  font-weight: 400;
-  opacity: 0.85;
-}
-
-// Showcase: the suite in one screenshot.
-.showcase {
-  margin-top: 3.5rem;
-}
-
-.shot {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 900 / 640;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 10px;
-  box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.6);
-}
-
-.shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-}
-
-// Sections.
-section {
-  margin-top: 5rem;
-}
-
-h2 {
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  text-align: center;
-}
-
-.centered {
-  margin-top: 1.5rem;
-  text-align: center;
-}
-
-// Cards.
-.card {
-  display: grid;
-  align-content: start;
-  gap: 0.4rem;
-  height: 100%;
-  padding: 1.1rem 1.2rem;
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
-  background: color-mix(in oklab, var(--color-ink) 4%, var(--color-surface));
-  box-shadow: inset 0 1px rgb(255 255 255 / 0.06);
-  line-height: 1.4;
-}
-
-.card:hover {
-  border-color: $brand;
-}
-
-.card > span,
-.card ul {
+  min-height: 2.5rem;
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
+search button {
+  padding: 0.5rem;
+  color: var(--color-link);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+search button:hover {
+  text-decoration: underline;
+}
 
-.tiles,
-.cards {
+ul {
+  list-style: none;
+  padding: 0;
   display: grid;
-  gap: 1rem;
-  margin-top: 1.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem) clamp(1.75rem, 4vw, 4rem);
 }
 
-.tiles {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.tile {
-  justify-items: center;
-  text-align: center;
-}
-
-.tile img {
-  margin-bottom: 0.35rem;
-}
-
-.tile strong {
-  font-size: 1.05rem;
-}
-
-:host-context([data-theme="dark"]) .news-head strong {
-  color: $brand;
-}
-
-.news-head {
+li {
+  container-type: inline-size;
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100%;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
 }
 
-.news-head strong {
-  color: $brand-deep;
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  align-items: center;
+  padding-top: 1.5rem;
 }
-
-.news-head time {
-  color: var(--color-muted);
-  font-size: var(--text-xs);
+.caption p {
+  flex: 1 1 10rem;
+  margin: 0;
+  text-wrap: pretty;
 }
-
-.news ul {
-  display: grid;
-  gap: 0.3rem;
-  padding-left: 1.1rem;
+.caption button {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  background: color-mix(in srgb, currentColor 8%, transparent);
   color: var(--color-ink-soft);
-  list-style: disc;
+  font-size: var(--text-sm);
+  padding: 0.35rem 0.7rem;
+  border: none;
+  border-radius: var(--radius-pill);
+}
+.caption button:hover {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+.caption button[aria-pressed="true"] {
+  color: var(--color-canvas);
+  background: var(--color-ink);
+}
+h2 a {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: -0.85rem;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.availability strong {
+  margin-right: 0.25rem;
+  color: var(--color-ink);
+}
+.availability svg {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.zoom,
+dialog button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.zoom {
+  cursor: zoom-in;
+  margin-top: auto;
+}
+dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  max-width: 96vw;
+  max-height: 96dvh;
+}
+dialog::backdrop {
+  background: #08090bef;
+}
+dialog div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+dialog button {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  --icon-color: white;
+}
+dialog img {
+  display: block;
+  max-width: 96vw;
+  max-height: calc(96dvh - 48px);
+  object-fit: contain;
+}
+@container (max-width: 29rem) {
+  .caption p {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .caption button {
+    margin-left: auto;
+  }
+}
+h2 {
+  font: 700 clamp(1.7rem, 2.8vw, 2.35rem)/1.1 var(--font-mono);
+  letter-spacing: -0.045em;
 }
 
-.news-more {
-  color: $brand-deep;
+.screen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: contain;
+  object-position: top left;
+  filter: drop-shadow(0 1rem 1.2rem light-dark(#0002, #0005));
 }
 
+[data-product="ivoire"] {
+  color: light-dark(#4e2f16, #fff1d8);
+
+  h2 {
+    font:
+      600 2.85rem/0.96 Georgia,
+      serif;
+  }
+  p {
+    color: light-dark(#563c28, #e4d3bc);
+  }
+}
+[data-product="ivoire"]::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -1.25rem 30%;
+  z-index: -1;
+  opacity: 0.13;
+  background:
+    linear-gradient(to right, #170e09d9, transparent),
+    url("/ivoire/concert.webp") center 65%/cover;
+  mask-image: radial-gradient(ellipse 52% 47% at 50% 46%, black 15%, transparent 100%);
+}
+
+:host-context([data-theme="dark"]) [data-product="ivoire"]::before {
+  opacity: 1;
+}
+
+[data-product="tower"] h2 {
+  color: light-dark(#953d13, #fab283);
+}
+[data-product="galerie"] h2,
+[data-product="ardoise"] h2 {
+  color: light-dark(#785009, #e0b25a);
+}
+[data-product="classeur"] h2,
+[data-product="plume"] h2 {
+  color: light-dark(#19599c, #80baf5);
+}
+[data-product="feuille"] h2,
+[data-product="cliche"] h2,
+[data-product="atelier"] h2 {
+  color: light-dark(#98410c, #f59a58);
+}
+[data-product="inspecteur"] h2 {
+  color: light-dark(#006a56, #5be7c4);
+}
+[data-product="socle"] h2,
+[data-product="wren"] h2 {
+  color: light-dark(#145f89, #7ebae4);
+}
+[data-product="papier"] h2 {
+  color: light-dark(#66533f, #cbbca3);
+}
+[data-product="trame"] h2,
+[data-product="paravent"] h2 {
+  color: light-dark(#2a5590, #a7cfff);
+}
+
+[data-product="wren"] h2,
+[data-product="paravent"] h2 {
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen {
+    transition: transform 0.2s ease-out;
+  }
+  .zoom:hover .screen {
+    transform: translateY(-0.35rem);
+  }
+}
+
+@media (max-width: 56rem) {
+  search {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .query,
+  .filter:last-of-type {
+    grid-column: 1 / -1;
+  }
+  search select {
+    font-size: var(--text-sm);
+    padding-inline: 0.6rem 1.7rem;
+  }
+  .filter::after {
+    right: 0.7rem;
+  }
+}
 @media (max-width: 48rem) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  ul {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
-
-  .three {
-    grid-template-columns: minmax(0, 1fr);
+  header {
+    gap: 0.6rem;
   }
-}
-
-@media (max-width: 30rem) {
-  .home {
-    padding-block: 3rem;
+  header img {
+    width: 40px;
+    height: 40px;
   }
-
-  .big-button {
-    width: 100%;
+  header p {
+    font-size: 0.875rem;
   }
-
-  // One tile per row, laid out as a row: the icon, then the name and the description.
-  .tiles {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+  header a {
+    padding: 0.6rem;
   }
-
-  .tile {
-    grid-template-columns: auto 1fr;
-    column-gap: 0.9rem;
-    row-gap: 0.15rem;
-    justify-items: start;
-    text-align: left;
+  header a span {
+    display: none;
   }
-
-  .tile img {
-    grid-row: span 2;
-    margin: 0;
+  li {
+    gap: 1.2rem;
   }
 }

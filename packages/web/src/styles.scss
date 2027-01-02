@@ -46,6 +46,10 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
+html:has(app-home dialog[open]) {
+  overflow: hidden;
+}
+
 html:has(app-home, .document-page) {
   background-color: var(--color-surface-raised);
   background-image: none;

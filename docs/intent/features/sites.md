@@ -1,6 +1,9 @@
 # Sites produits
 
 Chaque dépôt publie ses fichiers sur GitHub Pages à son rythme. La vitrine réserve un préfixe par produit.
+Le catalogue reprend les couleurs, les icônes et les captures de chaque logiciel. Une signature Froment dans la navigation du produit ramène au catalogue.
+Chaque produit conserve son thème, ses boutons et ses démonstrations. La vitrine actualise les captures sans remplacer les commandes de téléchargement ni les sélecteurs de plateforme.
+Les documents, les pages classiques et les liens profonds gardent leur contenu. Les pages de paiement conservent leur fonctionnement.
 La liste des produits détermine les sites publiés sur le domaine principal. Un projet retiré garde son déploiement indépendant.
 Elle conserve le chemin interne, y compris les langues, les pages classiques et les fichiers de téléchargement.
 Une copie dans la compilation de la vitrine imposerait de la republier à chaque changement de produit.
@@ -21,6 +24,7 @@ Les scripts des produits partagent désormais l’origine de la vitrine. Seuls l
 Paddle approuve chaque domaine séparément. Tant que la vitrine attend cette approbation, elle renvoie les achats
 vers les boutiques existantes. Cloudflare doit laisser passer ces chemins pour éviter une boucle.
 Une redirection temporaire sans cache permet de déplacer les achats après approbation.
+Tower conserve son sous-domaine pour la vérification de Paddle et pour sa boutique. La boutique reste fermée pendant la vérification.
 
 Paddle associe un seul lien par défaut au compte. Les anciennes commandes pointent vers la page des prix de Wren.
 Avec `_ptxn`, la vitrine ouvre la commande existante sur `/checkout/`. Sans ce paramètre, la page des prix garde son rôle.

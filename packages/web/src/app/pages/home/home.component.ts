@@ -1,126 +1,149 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { I18nService } from '@app/i18n.service';
-import { releases } from '@app/releases';
 import { Icon } from '@shared/icon/icon';
-import { LocalizedDatePipe } from '@shared/localized-date/localized-date-pipe';
-import { NewLabel } from '@shared/new-label/new-label';
+import { catalogue, categories, platforms, pricing, type Product } from '@froment/l10n';
+import { ActivatedRoute, Router } from '@angular/router';
 
-const contactAddress = 'contact@froment.software';
-
-const newsVersions = 3;
-const newsLeads = 3;
-
-// The bold summary that starts each entry, as plain text.
-const summary = (entry: string): string => /^\*\*(.+?)\*\*/.exec(entry)?.[1] ?? entry;
-
-// The latest versions, each with the summaries of its first entries.
-const news = releases.slice(0, newsVersions).map((release) => {
-  const entries = release.sections.flatMap((section) => section.entries);
-  return {
-    version: release.version,
-    date: release.date,
-    leads: entries.slice(0, newsLeads).map(summary),
-    more: Math.max(0, entries.length - newsLeads),
-  };
-});
-
-type Project = {
-  name: string;
-  description: string;
-  cta: string;
-  href: string;
-  image: string;
-};
+function normalize(text: string) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+}
 
 @Component({
   selector: 'app-home',
-  imports: [Icon, LocalizedDatePipe, NewLabel, RouterLink],
+  imports: [Icon],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
   protected readonly i18n = inject(I18nService);
-  protected readonly news = news;
-  protected readonly contactAddress = contactAddress;
-  protected readonly contactHref = `mailto:${contactAddress}`;
+  protected readonly categories = categories.map((id) => ({
+    id,
+    label: `home.category.${id}` as const,
+  }));
+  protected readonly platforms = platforms;
+  protected readonly priceOptions = pricing.map((id) => ({
+    id,
+    label: `home.pricing.${id}` as const,
+  }));
+  private readonly router = inject(Router);
+  private readonly params = inject(ActivatedRoute).snapshot.queryParamMap;
+  protected readonly query = signal(this.params.get('q') ?? '');
+  protected readonly price = signal<string>(
+    pricing.find((id) => id === this.params.get('price')) ?? '',
+  );
+  protected readonly category = signal<string>(
+    categories.find((id) => id === this.params.get('category')) ?? '',
+  );
+  protected readonly platform = signal<string>(
+    platforms.find((os) => os.toLowerCase() === this.params.get('platform')?.toLowerCase()) ?? '',
+  );
+  protected readonly enlarged = signal<Product | null>(null);
 
-  protected moreLabel(count: number): string {
-    return this.i18n.tf('home.news.more', { count });
+  constructor() {
+    afterNextRender(() => {
+      const position = Number(history.state?.catalogueY);
+      if (Number.isFinite(position) && position > 0) window.scrollTo(0, position);
+    });
   }
 
-  // Atelier lists the same apps on Mac, where users install them manually.
-  protected readonly suite = computed<readonly Project[]>(() => [
-    {
-      name: 'Atelier',
-      description: this.i18n.t('home.projects.atelier.desc'),
-      cta: this.i18n.t('home.projects.atelier.cta'),
-      href: 'https://froment.software/atelier/',
-      image: '/projects/atelier.png',
-    },
-    {
-      name: this.i18n.t('home.projects.tower.name'),
-      description: this.i18n.t('home.projects.tower.desc'),
-      cta: this.i18n.t('home.projects.tower.cta'),
-      href: 'https://froment.software/tower/',
-      image: '/projects/tower.png',
-    },
-    {
-      name: 'Papier',
-      description: this.i18n.t('home.projects.papier.desc'),
-      cta: this.i18n.t('home.projects.papier.cta'),
-      href: 'https://froment.software/papier/',
-      image: '/projects/papier.png',
-    },
-    {
-      name: 'Classeur',
-      description: this.i18n.t('home.projects.classeur.desc'),
-      cta: this.i18n.t('home.projects.classeur.cta'),
-      href: 'https://froment.software/classeur/',
-      image: '/projects/classeur.png',
-    },
-    {
-      name: 'Inspecteur',
-      description: this.i18n.t('home.projects.inspecteur.desc'),
-      cta: this.i18n.t('home.projects.inspecteur.cta'),
-      href: 'https://froment.software/inspecteur/',
-      image: '/projects/inspecteur.png',
-    },
-    {
-      name: 'Cliche',
-      description: this.i18n.t('home.projects.cliche.desc'),
-      cta: this.i18n.t('home.projects.cliche.cta'),
-      href: 'https://froment.software/cliche/',
-      image: '/projects/cliche.png',
-    },
-    {
-      name: 'Feuille',
-      description: this.i18n.t('home.projects.feuille.desc'),
-      cta: this.i18n.t('home.projects.feuille.cta'),
-      href: 'https://froment.software/feuille/',
-      image: '/projects/feuille.png',
-    },
-    {
-      name: 'Plume',
-      description: this.i18n.t('home.projects.plume.desc'),
-      cta: this.i18n.t('home.projects.plume.cta'),
-      href: 'https://froment.software/plume/',
-      image: '/projects/plume.png',
-    },
-    {
-      name: 'Galerie',
-      description: this.i18n.t('home.projects.galerie.desc'),
-      cta: this.i18n.t('home.projects.galerie.cta'),
-      href: 'https://froment.software/galerie/',
-      image: '/projects/galerie.png',
-    },
-    {
-      name: 'Ardoise',
-      description: this.i18n.t('home.projects.ardoise.desc'),
-      cta: this.i18n.t('home.projects.ardoise.cta'),
-      href: 'https://froment.software/ardoise/',
-      image: '/projects/ardoise.png',
-    },
-  ]);
+  protected rememberPosition(): void {
+    history.replaceState({ ...history.state, catalogueY: window.scrollY }, '');
+  }
+
+  protected closeBackdrop(event: MouseEvent, viewer: HTMLDialogElement): void {
+    if (event.target === viewer) viewer.close();
+  }
+
+  protected updateUrl(): void {
+    void this.router.navigate([], {
+      queryParams: {
+        q: this.query() || null,
+        price: this.price() || null,
+        category: this.category() || null,
+        platform: this.platform().toLowerCase() || null,
+      },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+      scroll: 'manual',
+    });
+  }
+
+  protected readonly prices = computed(() => {
+    const format = new Intl.NumberFormat(this.i18n.language(), {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 0,
+    });
+    return new Map(
+      catalogue.map((product) => {
+        if (product.pricing === 'trial')
+          return [product.id, this.i18n.t('home.pricing.trial')] as const;
+        if (!product.euros) return [product.id, this.i18n.t('home.free')] as const;
+        const price = format.format(product.euros);
+        if (product.id === 'wren')
+          return [product.id, this.i18n.tf('home.beta', { price })] as const;
+        if (product.id === 'tower')
+          return [product.id, this.i18n.tf('home.supporter', { price })] as const;
+        return [product.id, price] as const;
+      }),
+    );
+  });
+  protected readonly filtered = computed(() =>
+    Boolean(this.query() || this.category() || this.platform() || this.price()),
+  );
+
+  private readonly index = computed(() =>
+    catalogue.map((product) => ({
+      product,
+      text: normalize(
+        [product.name, this.i18n.t(product.description), this.i18n.t(product.categoryLabel)].join(
+          ' ',
+        ),
+      ),
+    })),
+  );
+
+  protected readonly products = computed(() => {
+    if (!this.filtered()) return catalogue;
+    const terms = normalize(this.query()).trim().split(/\s+/);
+    const category = this.category();
+    const platform = this.platform();
+    const price = this.price();
+    return this.index()
+      .filter(
+        ({ product, text }) =>
+          (!category || product.category === category) &&
+          (!price || product.pricing === price || (price === 'trial' && product.trial)) &&
+          (!platform || product.platforms.some((value) => value === platform)) &&
+          terms.every((term) => text.includes(term)),
+      )
+      .map(({ product }) => product);
+  });
+
+  protected readonly resultCount = computed(() => {
+    const count = this.products().length;
+    if (!count) return this.i18n.t('home.noResults');
+    return this.i18n.tf(count === 1 ? 'home.count.one' : 'home.count.other', { count });
+  });
+
+  protected toggleCategory(category: string): void {
+    this.category.update((selected) => (selected === category ? '' : category));
+    this.updateUrl();
+  }
+
+  protected clear(): void {
+    this.query.set('');
+    this.category.set('');
+    this.platform.set('');
+    this.price.set('');
+    this.updateUrl();
+  }
 }

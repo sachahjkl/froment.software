@@ -1,89 +1,169 @@
-<article class="home">
-  <header class="hero">
-    <span class="hero-mark">
-      <img class="hero-logo" src="/brand/icon-192.png" width="96" height="96" alt="" />
-      <span class="live"><app-new-label /></span>
-    </span>
-    <h1>Froment Software</h1>
-    <p class="tagline">{{ i18n.t("home.hero.title") }}</p>
-    <div class="hero-actions">
-      <a class="big-button primary" [href]="suite()[0].href">
-        <app-icon name="download" />
-        <span class="big-button-label">{{ i18n.t("home.hero.download") }}</span>
-        <span class="big-button-detail">{{ i18n.t("home.suite.title") }}</span>
-      </a>
-      <a class="big-button" [href]="contactHref">
-        <app-icon name="mail" />
-        <span class="big-button-label">{{ i18n.t("home.engage.mail") }}</span>
-        <span class="big-button-detail">{{ contactAddress }}</span>
-      </a>
+<article>
+  <header>
+    <img src="/brand/icon-192.png" width="56" height="56" alt="" />
+    <div>
+      <h1>{{ i18n.t("home.publisher") }}</h1>
+      <p>{{ i18n.t("home.hero.title") }}</p>
     </div>
+    <a href="mailto:contact@froment.software" [attr.aria-label]="i18n.t('home.engage.mail')">
+      <app-icon name="mail" />
+      <span>{{ i18n.t("home.engage.mail") }}</span>
+    </a>
   </header>
 
-  <a
-    class="shot showcase"
-    [href]="suite()[0].href"
-    target="_blank"
-    rel="noopener noreferrer"
-    [attr.aria-label]="suite()[0].cta"
-  >
-    <img src="/projects/shots/atelier.webp" width="900" height="640" alt="" fetchpriority="high" />
-  </a>
-
-  <section aria-labelledby="suite-title">
-    <h2 id="suite-title">{{ i18n.t("home.suite.title") }}</h2>
-    <p class="centered">{{ i18n.t("home.suite.trial") }}</p>
-    <ul class="tiles">
-      @for (project of suite(); track project.href) {
-        <li>
-          <a
-            class="card tile"
-            [href]="project.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            [attr.aria-label]="project.cta"
-          >
-            <img [src]="project.image" width="48" height="48" alt="" loading="lazy" />
-            <strong>{{ project.name }}</strong>
-            <span>{{ project.description }}</span>
-          </a>
-        </li>
+  <search>
+    <label class="query">
+      <app-icon name="search" />
+      <input
+        #searchBox
+        type="search"
+        [attr.aria-label]="i18n.t('home.search')"
+        [placeholder]="i18n.t('home.search')"
+        [value]="query()"
+        (input)="query.set(searchBox.value); updateUrl()"
+      />
+    </label>
+    <label class="filter">
+      <select
+        #group
+        [attr.aria-label]="i18n.t('home.category')"
+        [value]="category()"
+        (change)="category.set(group.value); updateUrl()"
+      >
+        <option value="">{{ i18n.t("home.allCategories") }}</option>
+        @for (item of categories; track item.id) {
+          <option [value]="item.id">{{ i18n.t(item.label) }}</option>
+        }
+      </select>
+    </label>
+    <label class="filter">
+      <select
+        #system
+        [attr.aria-label]="i18n.t('home.platform')"
+        [value]="platform()"
+        (change)="platform.set(system.value); updateUrl()"
+      >
+        <option value="">{{ i18n.t("home.allPlatforms") }}</option>
+        @for (os of platforms; track os) {
+          <option [value]="os">{{ os }}</option>
+        }
+      </select>
+    </label>
+    <label class="filter">
+      <select
+        #cost
+        [attr.aria-label]="i18n.t('home.pricing')"
+        [value]="price()"
+        (change)="price.set(cost.value); updateUrl()"
+      >
+        <option value="">{{ i18n.t("home.allPrices") }}</option>
+        @for (item of priceOptions; track item.id) {
+          <option [value]="item.id">{{ i18n.t(item.label) }}</option>
+        }
+      </select>
+    </label>
+    <div class="results">
+      <span role="status">{{ resultCount() }}</span>
+      @if (filtered()) {
+        <button type="button" (click)="clear(); searchBox.focus()">
+          {{ i18n.t("home.clear") }}
+        </button>
       }
-    </ul>
-  </section>
-
-  <section aria-labelledby="news-title">
-    <h2 id="news-title">{{ i18n.t("home.news.title") }}</h2>
-    <ul class="cards three">
-      @for (release of news; track release.version) {
-        <li>
-          <a
-            class="card news"
-            [routerLink]="i18n.localizedPath('/changelog')"
-            [fragment]="'v' + release.version"
+    </div>
+  </search>
+  <ul>
+    @for (product of products(); track product.id) {
+      <li [attr.data-product]="product.id">
+        <div class="caption">
+          <h2>
+            <a [href]="product.href" (click)="rememberPosition()">
+              <img [src]="product.icon" width="44" height="44" alt="" />
+              {{ product.name }}
+            </a>
+          </h2>
+          <p>{{ i18n.t(product.description) }}</p>
+          <button
+            type="button"
+            [attr.aria-pressed]="category() === product.category"
+            (click)="toggleCategory(product.category)"
           >
-            <span class="news-head">
-              <strong>{{ release.version }}</strong>
-              <time [attr.datetime]="release.date">{{
-                release.date | localizedDate: i18n.language() : { dateStyle: "medium" }
-              }}</time>
-            </span>
-            <ul>
-              @for (lead of release.leads; track $index) {
-                <li>{{ lead }}</li>
+            {{ i18n.t(product.categoryLabel) }}
+          </button>
+        </div>
+        <div class="availability">
+          <strong>{{ prices().get(product.id) }}</strong>
+          @for (platform of product.availability; track platform.os) {
+            <span role="img" [attr.aria-label]="platform.label" [title]="platform.label">
+              @switch (platform.os) {
+                @case ("Linux") {
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 32 32"
+                    width="24"
+                    height="24"
+                    fill="currentColor"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M15.5 1C10 1 9 5.2 9 10.1c0 3-5.8 7.3-5.8 12.2L1 24.7l.7 3.2 8.5 2.5c1.8.5 3.2-.3 3.8-1.6h4.4c.8 1.7 2.5 2.3 4.2 1.6L31 27l-1.1-3.7-1.9-1.1c.2-5.4-5.1-8.6-5.5-12.5C22.1 4.5 20.7 1 15.5 1Zm-2.7 4.5c2.3 0 2.8 4.8.5 5.2-2.4.4-3-5.2-.5-5.2Zm5.1 0c2.8 0 2.4 5.2-.1 5.2-2.6 0-2.5-5.2.1-5.2ZM10.8 12c3.1-2.7 6.1-2.7 9.1-.1L15 15Zm.5 2 3.7 2.4 4.3-2.7c2.6 3.1 3.6 6.1 3.4 8.3-2.5-.3-3.6 1-4.1 4.5h-5c-.2-1.7-1.7-4.8-4.7-5.4-.1-2.4.9-5.1 2.4-7.1Z"
+                    />
+                    <ellipse cx="13.2" cy="8.7" rx=".85" ry="1.45" />
+                    <ellipse cx="17.5" cy="8.7" rx=".95" ry="1.45" />
+                  </svg>
+                }
+                @case ("Windows") {
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="currentColor"
+                  >
+                    <path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z" />
+                  </svg>
+                }
+                @case ("macOS") {
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M16.8 1c.1 1.4-.5 2.8-1.3 3.7-.9 1-2.2 1.6-3.5 1.5-.1-1.3.5-2.7 1.4-3.6C14.3 1.7 15.6 1.1 16.8 1ZM20.9 8.6c-3.9 2.4-3.2 7.6.7 9.1-.6 1.6-2.6 5.3-4.8 5.3-1.6 0-2.3-1-4.3-1s-2.9 1-4.3 1C5.4 23 2 16.9 2 12.6 2 9 4.4 6.4 7.7 6.4c1.8 0 3.3 1.1 4.5 1.1s3-1.2 5-1.2c1.5 0 2.9.8 3.7 2.3Z"
+                    />
+                  </svg>
+                }
               }
-            </ul>
-            @if (release.more) {
-              <span class="news-more">{{ moreLabel(release.more) }}</span>
-            }
-          </a>
-        </li>
-      }
-    </ul>
-    <p class="centered">
-      <a class="big-button small" [routerLink]="i18n.localizedPath('/changelog')">{{
-        i18n.t("home.news.all")
-      }}</a>
-    </p>
-  </section>
+            </span>
+          }
+        </div>
+        <button
+          class="zoom"
+          type="button"
+          aria-haspopup="dialog"
+          [attr.aria-label]="i18n.tf('home.zoom', { name: product.name })"
+          (click)="enlarged.set(product); viewer.showModal()"
+        >
+          <img
+            class="screen"
+            [src]="product.screenshot"
+            [alt]="i18n.t(product.caption)"
+            loading="lazy"
+          />
+        </button>
+      </li>
+    }
+  </ul>
+  <dialog
+    #viewer
+    aria-labelledby="preview-title"
+    (close)="enlarged.set(null)"
+    (click)="closeBackdrop($event, viewer)"
+  >
+    @if (enlarged(); as product) {
+      <div>
+        <strong id="preview-title">{{ product.name }}</strong>
+        <button type="button" [attr.aria-label]="i18n.t('home.close')" (click)="viewer.close()">
+          <app-icon name="close" />
+        </button>
+      </div>
+      <img [src]="product.screenshot" [alt]="i18n.t(product.caption)" />
+    }
+  </dialog>
 </article>
