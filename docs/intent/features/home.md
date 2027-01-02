@@ -10,6 +10,7 @@ L’accueil présente les logiciels de Froment Software. Chaque logiciel possèd
 - **Comparaison.** Le tarif et les plateformes figurent sous le titre. La capture ouvre une vue agrandie sur place. Le nom et le logo ouvrent la fiche.
 
 - **Thème.** Le catalogue et le pied de page suivent le thème choisi, ou celui du système en l’absence de choix. Les couleurs des titres s’adaptent au fond.
+- **Défilement.** Le fond du catalogue appartient à la racine du document. Sur mobile, le navigateur montre cette couleur quand le visiteur tire la page au-delà de ses limites.
 - **Recherche.** Chaque mot peut figurer dans le nom, la catégorie ou la description. Les accents et les majuscules ne changent pas les résultats. Les filtres de catégorie, de plateforme et de tarif se cumulent. Le compteur indique le nombre de logiciels retenus. La sélection conserve l’ordre du catalogue.
 - **Tarif.** Le filtre distingue les licences payantes, les logiciels gratuits et les bêtas gratuites. Tower reste gratuit malgré sa licence de soutien. Wren reste dans les bêtas gratuites. Le filtre des essais regroupe les applications de bureau qui proposent sept jours d’essai, même si leur tarif est connu.
 
