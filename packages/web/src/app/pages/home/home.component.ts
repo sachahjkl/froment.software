@@ -29,6 +29,10 @@ export class HomeComponent {
     label: `home.category.${id}` as const,
   }));
   protected readonly platforms = platforms;
+  protected readonly filtersOpen = signal(false);
+  protected readonly filterCount = computed(
+    () => [this.category(), this.platform(), this.price()].filter(Boolean).length,
+  );
   protected readonly priceOptions = pricing.map((id) => ({
     id,
     label: `home.pricing.${id}` as const,

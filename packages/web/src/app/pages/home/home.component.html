@@ -23,45 +23,60 @@
         (input)="query.set(searchBox.value); updateUrl()"
       />
     </label>
-    <label class="filter">
-      <select
-        #group
-        [attr.aria-label]="i18n.t('home.category')"
-        [value]="category()"
-        (change)="category.set(group.value); updateUrl()"
-      >
-        <option value="">{{ i18n.t("home.allCategories") }}</option>
-        @for (item of categories; track item.id) {
-          <option [value]="item.id">{{ i18n.t(item.label) }}</option>
-        }
-      </select>
-    </label>
-    <label class="filter">
-      <select
-        #system
-        [attr.aria-label]="i18n.t('home.platform')"
-        [value]="platform()"
-        (change)="platform.set(system.value); updateUrl()"
-      >
-        <option value="">{{ i18n.t("home.allPlatforms") }}</option>
-        @for (os of platforms; track os) {
-          <option [value]="os">{{ os }}</option>
-        }
-      </select>
-    </label>
-    <label class="filter">
-      <select
-        #cost
-        [attr.aria-label]="i18n.t('home.pricing')"
-        [value]="price()"
-        (change)="price.set(cost.value); updateUrl()"
-      >
-        <option value="">{{ i18n.t("home.allPrices") }}</option>
-        @for (item of priceOptions; track item.id) {
-          <option [value]="item.id">{{ i18n.t(item.label) }}</option>
-        }
-      </select>
-    </label>
+    <button
+      class="toggle"
+      type="button"
+      aria-controls="catalogue-filters"
+      [attr.aria-expanded]="filtersOpen()"
+      (click)="filtersOpen.set(!filtersOpen())"
+    >
+      <app-icon name="filter" />
+      {{ i18n.t("home.filters") }}
+      @if (filterCount()) {
+        <span>{{ filterCount() }}</span>
+      }
+    </button>
+    <div id="catalogue-filters" [class.open]="filtersOpen()">
+      <label class="filter">
+        <select
+          #group
+          [attr.aria-label]="i18n.t('home.category')"
+          [value]="category()"
+          (change)="category.set(group.value); updateUrl()"
+        >
+          <option value="">{{ i18n.t("home.allCategories") }}</option>
+          @for (item of categories; track item.id) {
+            <option [value]="item.id">{{ i18n.t(item.label) }}</option>
+          }
+        </select>
+      </label>
+      <label class="filter">
+        <select
+          #system
+          [attr.aria-label]="i18n.t('home.platform')"
+          [value]="platform()"
+          (change)="platform.set(system.value); updateUrl()"
+        >
+          <option value="">{{ i18n.t("home.allPlatforms") }}</option>
+          @for (os of platforms; track os) {
+            <option [value]="os">{{ os }}</option>
+          }
+        </select>
+      </label>
+      <label class="filter">
+        <select
+          #cost
+          [attr.aria-label]="i18n.t('home.pricing')"
+          [value]="price()"
+          (change)="price.set(cost.value); updateUrl()"
+        >
+          <option value="">{{ i18n.t("home.allPrices") }}</option>
+          @for (item of priceOptions; track item.id) {
+            <option [value]="item.id">{{ i18n.t(item.label) }}</option>
+          }
+        </select>
+      </label>
+    </div>
     <div class="results">
       <span role="status">{{ resultCount() }}</span>
       @if (filtered()) {

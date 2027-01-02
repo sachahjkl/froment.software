@@ -4,6 +4,8 @@ L’accueil présente les logiciels de Froment Software. Chaque logiciel possèd
 
 ## Décisions
 
+- **Écran étroit.** La recherche reste visible. Le bouton « Filtres » déplie les trois listes sans modifier la sélection. Les captures restent centrées dans la colonne, quel que soit leur format.
+
 - **Retour au catalogue.** L’URL contient la recherche et les filtres. Chaque modification remplace l’entrée courante pour éviter un retour par lettre. La position de lecture reste dans l’historique local.
 - **Comparaison.** Le tarif et les plateformes figurent sous le titre. La capture ouvre une vue agrandie sur place. Le nom et le logo ouvrent la fiche.
 
