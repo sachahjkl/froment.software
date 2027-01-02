@@ -4,6 +4,34 @@ Les changements visibles de froment.software. Le format suit [Keep a Changelog](
 
 Les changements pas encore publiés sont dans [`changelog.d/`](changelog.d/), pas dans une section « Unreleased ». Ainsi, deux branches ne modifient jamais les mêmes lignes de ce fichier.
 
+## [0.22.0] - 2027-01-02
+
+### Added
+
+- **Comparaison des logiciels.** Consultez les tarifs et les plateformes. Agrandissez une capture sur place. Partagez une recherche par son lien ou revenez à votre position après avoir consulté une fiche.
+- **Recherche de logiciels.** Recherchez un logiciel par nom ou par usage. Filtrez les résultats par catégorie, plateforme ou tarif. Le nombre de résultats se met à jour à chaque sélection.
+- **Développé en France** : le pied de page affiche cette mention dans la langue du site, avec le drapeau français.
+
+### Changed
+
+- **Catalogue sur mobile** : le bouton « Filtres » affiche les catégories, les plateformes et les tarifs. Les captures sont centrées dans la colonne.
+- **Catalogue de 15 logiciels** : chaque fiche présente le logiciel en cours d’utilisation. Cliquez sur son nom pour ouvrir sa page. OpenCode Native devient Tower et shojiwm-desktop devient Paravent.
+- **Essai de sept jours** : le filtre des tarifs regroupe les 13 applications de bureau qui proposent cet essai. Les essais de 30 jours d’Ivoire déjà commencés gardent leur date de fin.
+- **Présentation personnelle** : l’ancienne page « Qui » redirige vers [sacha.house](https://sacha.house).
+- **Paiements.** Pendant la vérification du domaine par Paddle, les achats s’ouvrent sur les sites actuels des logiciels.
+- **Sites des logiciels.** Les sites des logiciels sont accessibles sous `froment.software`, par exemple à l’adresse `https://froment.software/tower/`. Les anciens liens conservent la page demandée.
+- **Le site s’ouvre en anglais** : l’adresse racine mène à la version anglaise ; la version française reste à un clic dans le sélecteur de langue.
+
+### Removed
+
+- **Prestations sur commande.** Les anciennes pages de création et de rénovation de logiciels ne sont plus disponibles.
+- **Sites produits.** Le simulateur de société ne figure plus dans le catalogue. Son site reste accessible sur son domaine d’origine.
+
+### Fixed
+
+- **Thème du catalogue.** Le catalogue et ses commandes utilisent le même thème. La flèche du sélecteur de langue est mieux espacée.
+- **Reprise du paiement** : les liens Paddle rouvrent la commande en cours. Les commandes de Tower et d’OpenCode Native donnent accès à des licences distinctes.
+
 ## [0.21.0] - 2026-11-17
 
 ### Changed
@@ -348,6 +376,7 @@ Les changements pas encore publiés sont dans [`changelog.d/`](changelog.d/), pa
 
 - **Premier site** : froment.software présente Froment Software en français et en anglais, avec un accueil, les prestations, les clients, les outils et une vitrine de démonstration.
 
+[0.22.0]: https://github.com/sachahjkl/froment.software/releases/tag/v0.22.0
 [0.21.0]: https://github.com/sachahjkl/froment.software/releases/tag/v0.21.0
 [0.20.0]: https://github.com/sachahjkl/froment.software/releases/tag/v0.20.0
 [0.19.0]: https://github.com/sachahjkl/froment.software/releases/tag/v0.19.0
